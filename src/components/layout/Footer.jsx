@@ -14,8 +14,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border bg-background mt-24">
-      <div className="max-w-7xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-4">
+    <footer className="border-t border-border bg-background mt-14 sm:mt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid gap-8 sm:gap-10 md:grid-cols-4">
         {/* Column 1: Brand Info */}
         <div>
           <SubdomainLink subdomain="main" to="/" className="flex items-center gap-2.5 font-semibold">

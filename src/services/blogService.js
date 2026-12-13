@@ -46,6 +46,12 @@ function cleanupLegacyStore() {
   } catch {}
 }
 
+const LEGACY_DUPLICATE_SEED_IMAGES = {
+  'wwi-tech-startup-ap-web-app-development': '/assets/images/promptwars%20X%20WWI%20Banner.jpeg',
+  'full-stack-web-development-modern-scale': '/assets/images/promptwars-video-thumbnail.jpg',
+  'native-cross-platform-app-development': '/assets/images/promptwars-video-thumbnail.jpg'
+};
+
 // Initialize store
 function initializeStore() {
   cleanupLegacyStore();
@@ -56,17 +62,34 @@ function initializeStore() {
 
   try {
     const data = getSharedItem(STORAGE_KEY, null);
+    const seedByKey = new Map();
+    initialBlogsData.forEach((seed) => {
+      if (seed.slug) seedByKey.set(seed.slug, seed);
+      if (seed.id) seedByKey.set(seed.id, seed);
+    });
 
-    // If existing store exists and has items, preserve it
+    // If existing store exists and has items, preserve it and hydrate any cookie-stripped fields
     if (data !== null && Array.isArray(data) && data.length > 0) {
-      return data.map((b, idx) => ({
-        ...b,
-        id: b.id || b.slug || `blog-${idx}-${Date.now()}`,
-        slug: b.slug || generateSlug(b.title || `post-${idx}`),
-        hidden: !!b.hidden,
-        createdAt: b.createdAt || new Date().toISOString(),
-        updatedAt: b.updatedAt || b.createdAt || new Date().toISOString()
-      }));
+      return data.map((b, idx) => {
+        const seedMatch = seedByKey.get(b.slug) || seedByKey.get(b.id);
+        const legacyDuplicateImg = LEGACY_DUPLICATE_SEED_IMAGES[b.slug] || LEGACY_DUPLICATE_SEED_IMAGES[b.id];
+        const resolvedImage =
+          seedMatch && (!b.featuredImage || b.featuredImage === legacyDuplicateImg)
+            ? seedMatch.featuredImage
+            : b.featuredImage || '';
+
+        return {
+          ...b,
+          id: b.id || b.slug || `blog-${idx}-${Date.now()}`,
+          slug: b.slug || generateSlug(b.title || `post-${idx}`),
+          featuredImage: resolvedImage,
+          shortDescription: b.shortDescription || (seedMatch ? seedMatch.shortDescription : ''),
+          content: b.content || (seedMatch ? seedMatch.content : ''),
+          hidden: !!b.hidden,
+          createdAt: b.createdAt || new Date().toISOString(),
+          updatedAt: b.updatedAt || b.createdAt || new Date().toISOString()
+        };
+      });
     }
 
     return seedDefaultBlogs();

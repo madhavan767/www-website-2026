@@ -16,7 +16,7 @@ export const blogsData = [
     author: "Govinda Sai Ram",
     createdAt: "2026-10-22T10:00:00.000Z",
     updatedAt: "2026-10-24T12:00:00.000Z",
-    featuredImage: "/assets/images/promptwars%20X%20WWI%20Banner.jpeg",
+    featuredImage: "/assets/images/hackthon%20images%201.jpeg",
     shortDescription: "Discover how Work Wizards Innovations (WWI), a dynamic tech startup founded in Andhra Pradesh (AP), is setting new benchmarks in full-stack web development, mobile applications, and AI innovation.",
     content: `## The Rise of a New Tech Powerhouse in Andhra Pradesh
 
@@ -87,7 +87,7 @@ Stay connected with WWI for upcoming event announcements, registration dates, an
     author: "WWI Dev Lab",
     createdAt: "2026-10-15T11:00:00.000Z",
     updatedAt: "2026-10-24T12:00:00.000Z",
-    featuredImage: "/assets/images/promptwars-video-thumbnail.jpg",
+    featuredImage: "/assets/images/hackthon%20images%202.jpeg",
     shortDescription: "An architectural guide to full-stack web development: React runtimes, edge caching, clean code standards, and Google SEO optimization practiced at Work Wizards Innovations.",
     content: `## Engineering the Modern Web
 
@@ -121,7 +121,7 @@ Need a high-performing web application for your business? Connect with the web d
     author: "WWI Mobile Engineering",
     createdAt: "2026-10-12T08:00:00.000Z",
     updatedAt: "2026-10-24T12:00:00.000Z",
-    featuredImage: "/assets/images/promptwars-video-thumbnail.jpg",
+    featuredImage: "/assets/images/hackthon%20images%203.jpeg",
     shortDescription: "Explore how Work Wizards Innovations architects native Android, Flutter, and React Native mobile apps designed for peak performance and user delight.",
     content: `## Crafting Mobile Experiences that Users Love
 

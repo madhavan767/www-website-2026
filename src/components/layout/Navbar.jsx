@@ -60,7 +60,7 @@ export function Navbar() {
           : "bg-background border-b border-border"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand Logo & Name (Always identical across all pages) */}
         <SubdomainLink
           subdomain="main"
@@ -162,17 +162,17 @@ export function Navbar() {
             exit={{ height: 0, opacity: 0 }}
             className="md:hidden border-t border-border overflow-hidden bg-background"
           >
-            <div className="px-6 py-4 flex flex-col gap-3">
+            <div className="px-4 py-4 flex flex-col gap-1">
               <SubdomainLink
                 subdomain="main"
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm py-1 font-medium"
+                className="text-sm py-2.5 px-2 rounded-lg hover:bg-secondary/60 font-medium"
               >
                 Home
               </SubdomainLink>
 
-              <div className="text-xs uppercase tracking-wider text-muted-foreground pt-2 font-semibold">
+              <div className="text-xs uppercase tracking-wider text-muted-foreground pt-2 px-2 font-semibold">
                 Services
               </div>
               {servicesNav.map((item) => (
@@ -181,7 +181,7 @@ export function Navbar() {
                   subdomain={item.subdomain}
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm py-1 pl-2 text-muted-foreground hover:text-foreground"
+                  className="text-sm py-2 pl-4 pr-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                 >
                   {item.name}
                 </SubdomainLink>
@@ -191,7 +191,7 @@ export function Navbar() {
                 subdomain="aboutus"
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm py-1 font-medium pt-2"
+                className="text-sm py-2.5 px-2 rounded-lg hover:bg-secondary/60 font-medium mt-1"
               >
                 About Us
               </SubdomainLink>
@@ -200,7 +200,7 @@ export function Navbar() {
                 subdomain="events"
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm py-1 font-medium"
+                className="text-sm py-2.5 px-2 rounded-lg hover:bg-secondary/60 font-medium"
               >
                 Events
               </SubdomainLink>
@@ -209,7 +209,7 @@ export function Navbar() {
                 subdomain="careers"
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm py-1 font-medium"
+                className="text-sm py-2.5 px-2 rounded-lg hover:bg-secondary/60 font-medium"
               >
                 Careers
               </SubdomainLink>
@@ -218,7 +218,7 @@ export function Navbar() {
                 subdomain="contact"
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm py-1 font-medium"
+                className="text-sm py-2.5 px-2 rounded-lg hover:bg-secondary/60 font-medium"
               >
                 Contact
               </SubdomainLink>

@@ -61,10 +61,12 @@ body {
   min-height: 100dvh;
 }
 
-/* Ensure images, media, and canvas never overflow container width */
-img, video, canvas, svg {
-  max-width: 100%;
-  height: auto;
+@layer base {
+  /* Ensure images, media, and canvas never overflow container width without overriding Tailwind height utilities */
+  img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* Fluid responsive headings & word breaks on mobile devices */

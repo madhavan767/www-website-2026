@@ -49,19 +49,19 @@ export function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="px-4 sm:px-6 pt-16 sm:pt-20 pb-16 sm:pb-24 text-center overflow-hidden">
+      <section className="px-4 sm:px-6 pt-24 sm:pt-28 pb-12 sm:pb-24 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto">
           {/* WWI Logo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="flex justify-center mb-6 sm:mb-8"
+            className="flex justify-center mb-5 sm:mb-8"
           >
             <img
               src="/assets/logo.svg"
               alt="Work Wizards Innovations logo"
-              className="w-32 sm:w-48 md:w-60 lg:w-72 h-auto max-w-full drop-shadow-sm transition-transform duration-300 hover:scale-105"
+              className="w-24 sm:w-44 md:w-56 lg:w-64 h-auto max-w-full drop-shadow-sm transition-transform duration-300 hover:scale-105"
             />
           </motion.div>
 
@@ -70,7 +70,7 @@ export function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             style={{ fontWeight: 800, letterSpacing: "-0.03em" }}
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground leading-[1.1] sm:leading-[1.02]"
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground leading-[1.08] sm:leading-[1.02]"
           >
             Work Wizards<br />Innovations
           </motion.h1>
@@ -79,7 +79,7 @@ export function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-4 sm:mt-6 text-base sm:text-lg text-muted-foreground"
+            className="mt-3 sm:mt-6 text-sm sm:text-lg text-muted-foreground max-w-md sm:max-w-xl mx-auto leading-relaxed"
           >
             Engineering Scalable Web, Mobile &amp; AI Products for Modern Brands
           </motion.p>
@@ -88,18 +88,18 @@ export function HomePage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-8 flex flex-wrap gap-3 justify-center"
+            className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center max-w-xs sm:max-w-none mx-auto"
           >
             <a
               href="#services"
-              className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-foreground text-background rounded-full px-5 py-3 sm:py-2.5 text-sm font-medium hover:opacity-90 transition"
             >
               Explore Our Services <ArrowRight className="w-4 h-4" />
             </a>
             <SubdomainLink
               subdomain="contact"
               to="/"
-              className="inline-flex items-center gap-2 border border-border rounded-full px-5 py-2.5 text-sm font-medium hover:bg-secondary transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-border rounded-full px-5 py-3 sm:py-2.5 text-sm font-medium hover:bg-secondary transition"
             >
               Get In Touch
             </SubdomainLink>
@@ -109,24 +109,25 @@ export function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-6 inline-flex items-center gap-2 text-xs text-muted-foreground border border-border rounded-full px-3 py-1.5"
+            className="mt-5 sm:mt-6 inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground border border-border rounded-full px-3.5 py-1.5 whitespace-nowrap max-w-full"
           >
-            <Sparkles className="w-3 h-3" /> Product Engineering • Web &amp; Mobile Apps • AI &amp; Hackathons
+            <Sparkles className="w-3 h-3 shrink-0" />
+            <span>Web • Mobile • AI &amp; Beyond</span>
           </motion.div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="px-6 py-20 scroll-mt-12">
+      <section id="services" className="px-4 sm:px-6 py-12 sm:py-20 scroll-mt-14">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Our Services</h2>
-            <p className="mt-3 text-muted-foreground">
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight">Our Services</h2>
+            <p className="mt-2 sm:mt-3 text-sm sm:text-base text-muted-foreground">
               Comprehensive digital solutions designed to elevate your business
             </p>
           </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {homeServices.map((service, idx) => {
               const IconComp = iconMap[service.iconName] || Globe;
               return (
@@ -134,14 +135,16 @@ export function HomePage() {
                   <SubdomainLink
                     subdomain={service.subdomain || 'main'}
                     to={service.to}
-                    className="group block h-full p-7 rounded-2xl bg-card border border-border hover:border-foreground/40 hover:-translate-y-1 transition-all"
+                    className="group block h-full p-5 sm:p-7 rounded-2xl bg-card border border-border hover:border-foreground/40 sm:hover:-translate-y-1 active:scale-[0.99] transition-all"
                   >
-                    <IconComp className="w-6 h-6 text-foreground" />
-                    <h3 className="mt-5 font-semibold text-lg">{service.title}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                    <div className="w-10 h-10 grid place-items-center rounded-xl bg-secondary border border-border">
+                      <IconComp className="w-5 h-5 text-foreground" />
+                    </div>
+                    <h3 className="mt-4 sm:mt-5 font-semibold text-base sm:text-lg">{service.title}</h3>
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {service.desc}
                     </p>
-                    <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium group-hover:gap-2 transition-all">
+                    <span className="mt-4 sm:mt-5 inline-flex items-center gap-1 text-xs sm:text-sm font-medium group-hover:gap-2 transition-all">
                       Learn more <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </SubdomainLink>
@@ -153,27 +156,27 @@ export function HomePage() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Why Choose Us</h2>
-            <p className="mt-3 text-muted-foreground">
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight">Why Choose Us</h2>
+            <p className="mt-2 sm:mt-3 text-sm sm:text-base text-muted-foreground">
               We deliver excellence through innovation, reliability, and unwavering commitment.
             </p>
           </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {whyChooseUs.map((item, idx) => {
               const IconComp = iconMap[item.iconName] || Sparkles;
               return (
                 <Reveal key={item.title} delay={idx * 0.05}>
-                  <div className="p-7 rounded-2xl bg-background border border-border h-full flex gap-5">
-                    <div className="w-11 h-11 grid place-items-center rounded-xl bg-foreground text-background shrink-0">
-                      <IconComp className="w-5 h-5" />
+                  <div className="p-5 sm:p-7 rounded-2xl bg-background border border-border h-full flex gap-4 sm:gap-5">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 grid place-items-center rounded-xl bg-foreground text-background shrink-0">
+                      <IconComp className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div>
-                      <h3 className="font-semibold">{item.title}</h3>
-                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+                      <h3 className="font-semibold text-sm sm:text-base">{item.title}</h3>
+                      <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -186,26 +189,26 @@ export function HomePage() {
       </section>
 
       {/* About Us Preview Section */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">About Us</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight">About Us</h2>
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
             <Reveal>
-              <div className="p-8 rounded-2xl bg-card border border-border h-full flex flex-col justify-between">
+              <div className="p-5 sm:p-8 rounded-2xl bg-card border border-border h-full flex flex-col justify-between">
                 <div>
-                  <h3 className="text-xl font-semibold">Turning Ideas Into Digital Reality</h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    At Work Wizards Innovations (WWI), we are a fast-growing tech startup in AP (Andhra Pradesh) dedicated to building innovative digital solutions that empower businesses and developers. Our core expertise spans full-stack web development, mobile app development, ongoing technical support, and organizing flagship competitive hackathons like Promptwars X WWI.
+                  <h3 className="text-lg sm:text-xl font-semibold">Turning Ideas Into Digital Reality</h3>
+                  <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    At Work Wizards Innovations (WWI), we are a modern product engineering startup dedicated to building scalable digital solutions that empower businesses and developers. Our core expertise spans full-stack web development, mobile app development, ongoing technical support, and flagship hackathons like Promptwars X WWI.
                   </p>
                 </div>
-                <div className="mt-6">
+                <div className="mt-5 sm:mt-6">
                   <SubdomainLink
                     subdomain="aboutus"
                     to="/"
-                    className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-sm"
+                    className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-xs sm:text-sm font-medium"
                   >
                     Get there <ArrowRight className="w-4 h-4" />
                   </SubdomainLink>
@@ -213,20 +216,20 @@ export function HomePage() {
               </div>
             </Reveal>
 
-            <div className="grid gap-6">
+            <div className="grid gap-4 sm:gap-6">
               <Reveal delay={0.1}>
-                <div className="p-7 rounded-2xl bg-card border border-border">
-                  <h4 className="font-semibold">Our Mission</h4>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                <div className="p-5 sm:p-7 rounded-2xl bg-card border border-border">
+                  <h4 className="font-semibold text-sm sm:text-base">Our Mission</h4>
+                  <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     To deliver cutting-edge digital solutions that drive innovation, efficiency, and growth for our clients and users.
                   </p>
                 </div>
               </Reveal>
 
               <Reveal delay={0.15}>
-                <div className="p-7 rounded-2xl bg-card border border-border">
-                  <h4 className="font-semibold">Our Vision</h4>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                <div className="p-5 sm:p-7 rounded-2xl bg-card border border-border">
+                  <h4 className="font-semibold text-sm sm:text-base">Our Vision</h4>
+                  <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     To be the leading force in digital transformation, creating products and services that shape the future of technology.
                   </p>
                 </div>
@@ -237,21 +240,21 @@ export function HomePage() {
       </section>
 
       {/* Join Our Team Preview Section */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Join Our Team</h2>
-            <p className="mt-3 text-muted-foreground">
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight">Join Our Team</h2>
+            <p className="mt-2 sm:mt-3 text-sm sm:text-base text-muted-foreground">
               Be part of the next generation of digital innovators
             </p>
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
             <Reveal>
-              <div className="p-7 rounded-2xl bg-background border border-border h-full">
+              <div className="p-5 sm:p-7 rounded-2xl bg-background border border-border h-full">
                 <Zap className="w-5 h-5 text-foreground" />
-                <h3 className="mt-4 font-semibold">Why Work With Us?</h3>
-                <ul className="mt-4 space-y-2 text-sm text-muted-foreground list-disc pl-5">
+                <h3 className="mt-3 sm:mt-4 font-semibold text-base">Why Work With Us?</h3>
+                <ul className="mt-3 sm:mt-4 space-y-2 text-xs sm:text-sm text-muted-foreground list-disc pl-5">
                   <li>Work on cutting-edge technologies</li>
                   <li>Flexible, remote-work options</li>
                   <li>Continuous learning opportunities</li>
@@ -261,19 +264,19 @@ export function HomePage() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="p-7 rounded-2xl bg-background border border-border h-full flex flex-col justify-between">
+              <div className="p-5 sm:p-7 rounded-2xl bg-background border border-border h-full flex flex-col justify-between">
                 <div>
                   <Sparkles className="w-5 h-5 text-foreground" />
-                  <h3 className="mt-4 font-semibold">We're Hiring!</h3>
-                  <p className="mt-3 text-sm text-muted-foreground">
+                  <h3 className="mt-3 sm:mt-4 font-semibold text-base">We're Hiring!</h3>
+                  <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     We're always looking for talented individuals to join our growing team. Explore open positions and start your journey with us.
                   </p>
                 </div>
-                <div className="mt-6">
+                <div className="mt-5 sm:mt-6">
                   <SubdomainLink
                     subdomain="careers"
                     to="/"
-                    className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-sm"
+                    className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-xs sm:text-sm font-medium"
                   >
                     Explore Careers at WWI <ArrowRight className="w-4 h-4" />
                   </SubdomainLink>
@@ -285,40 +288,40 @@ export function HomePage() {
       </section>
 
       {/* Transform Digital Presence CTA Banner */}
-      <section className="px-6 py-20">
-        <div className="max-w-6xl mx-auto rounded-3xl bg-foreground text-background p-12 md:p-16">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
+        <div className="max-w-6xl mx-auto rounded-2xl sm:rounded-3xl bg-foreground text-background p-7 sm:p-12 md:p-16">
           <Reveal className="text-center">
-            <h2 className="text-3xl md:text-4xl font-bold">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
               Ready to Transform Your Digital Presence?
             </h2>
-            <p className="mt-3 text-background/70 max-w-xl mx-auto">
+            <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-background/70 max-w-xl mx-auto">
               Join forces with Work Wizards Innovations and bring your vision to life.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3 justify-center">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center max-w-xs sm:max-w-none mx-auto">
               <SubdomainLink
                 subdomain="contact"
                 to="/"
-                className="inline-flex items-center gap-2 bg-background text-foreground rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-background text-foreground rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
               >
                 Work With Us <ArrowRight className="w-4 h-4" />
               </SubdomainLink>
               <SubdomainLink
                 subdomain="careers"
                 to="/"
-                className="inline-flex items-center border border-background/30 rounded-full px-5 py-2.5 text-sm font-medium hover:bg-background/10 transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center border border-background/30 rounded-full px-5 py-2.5 text-sm font-medium hover:bg-background/10 transition"
               >
                 Join the Journey
               </SubdomainLink>
             </div>
 
-            <div className="mt-12 grid grid-cols-2 gap-6 max-w-xl mx-auto pt-10 border-t border-background/15 text-center">
+            <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-4 sm:gap-6 max-w-xl mx-auto pt-7 sm:pt-10 border-t border-background/15 text-center">
               <div>
-                <div className="text-3xl md:text-4xl font-bold">24/7</div>
-                <div className="mt-1 text-xs text-background/60">Support Available</div>
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold">24/7</div>
+                <div className="mt-1 text-[11px] sm:text-xs text-background/60">Support Available</div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-bold">Strategic</div>
-                <div className="mt-1 text-xs text-background/60">Planning</div>
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold">Strategic</div>
+                <div className="mt-1 text-[11px] sm:text-xs text-background/60">Planning</div>
               </div>
             </div>
           </Reveal>
@@ -326,19 +329,19 @@ export function HomePage() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="px-6 py-20 scroll-mt-12">
+      <section id="contact" className="px-4 sm:px-6 py-12 sm:py-20 scroll-mt-14">
         <div className="max-w-3xl mx-auto">
-          <Reveal className="text-center mb-10">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Get In Touch</h2>
-            <p className="mt-3 text-muted-foreground">
+          <Reveal className="text-center mb-8 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight">Get In Touch</h2>
+            <p className="mt-2 sm:mt-3 text-sm sm:text-base text-muted-foreground">
               Have a project in mind? Let's discuss how we can help bring your ideas to life.
             </p>
           </Reveal>
 
           <Reveal>
-            <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-start">
+            <div className="grid md:grid-cols-2 gap-5 sm:gap-8 items-start">
               <ContactForm />
-              <div className="p-6 md:p-7 rounded-2xl bg-card border border-border">
+              <div className="p-5 sm:p-7 rounded-2xl bg-card border border-border">
                 <h3 className="font-semibold text-lg">Connect With Us</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   Follow us on social media to stay updated with our latest innovations and products.

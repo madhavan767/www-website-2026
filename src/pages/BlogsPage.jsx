@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight, Calendar, Search, X, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { SubdomainLink } from '../components/common/SubdomainLink';
@@ -72,7 +72,7 @@ export function BlogsPage() {
         description="Engineering articles, modern web &amp; mobile architecture patterns, and product updates from the builders at Work Wizards Innovations."
       />
 
-      <section className="px-6 py-12 md:py-16">
+      <section className="px-4 sm:px-6 py-8 sm:py-16">
         <div className="max-w-6xl mx-auto">
           {/* Search Keyword for Blog */}
           {posts.length > 0 && (
@@ -201,8 +201,7 @@ export function BlogsPage() {
             </div>
           ) : (
             <>
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <AnimatePresence mode="popLayout">
+              <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {displayedPosts.map((post, idx) => {
                     const postUrl = `/${post.slug}`;
                     const formattedDate = post.createdAt
@@ -218,17 +217,16 @@ export function BlogsPage() {
                         key={post.id || post.slug}
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.96 }}
                         transition={{ duration: 0.35, delay: Math.min((idx % 6) * 0.05, 0.25) }}
                         className="h-full"
                       >
                         <SubdomainLink
                           subdomain="blog"
                           to={postUrl}
-                          className="group block rounded-2xl bg-card border border-border overflow-hidden hover:border-foreground/40 hover:shadow-md transition-all h-full flex flex-col"
+                          className="group rounded-2xl bg-card border border-border overflow-hidden hover:border-foreground/40 hover:shadow-md transition-all h-full flex flex-col"
                         >
                           {post.featuredImage ? (
-                            <div className="w-full aspect-[16/9] overflow-hidden bg-secondary">
+                            <div className="w-full aspect-[16/9] overflow-hidden bg-secondary shrink-0">
                               <img
                                 src={post.featuredImage}
                                 alt={post.title}
@@ -237,28 +235,28 @@ export function BlogsPage() {
                               />
                             </div>
                           ) : (
-                            <div className="w-full aspect-[16/9] bg-secondary flex items-center justify-center text-xs text-muted-foreground font-mono">
+                            <div className="w-full aspect-[16/9] bg-secondary flex items-center justify-center text-xs text-muted-foreground font-mono shrink-0">
                               WWI Editorial
                             </div>
                           )}
 
-                          <div className="p-5 flex-1 flex flex-col justify-between">
+                          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                             <div>
-                              <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground mb-2">
                                 {post.category && (
-                                  <span className="uppercase tracking-wider font-semibold">
+                                  <span className="uppercase tracking-wider font-semibold truncate">
                                     {post.category}
                                   </span>
                                 )}
                                 {formattedDate && (
-                                  <span className="inline-flex items-center gap-1">
+                                  <span className="inline-flex items-center gap-1 shrink-0">
                                     <Calendar className="w-3 h-3" />
                                     {formattedDate}
                                   </span>
                                 )}
                               </div>
 
-                              <h2 className="mt-1 font-bold text-lg text-foreground group-hover:underline line-clamp-2">
+                              <h2 className="mt-1 font-bold text-base sm:text-lg text-foreground group-hover:underline line-clamp-2 leading-snug">
                                 {post.title}
                               </h2>
 
@@ -269,7 +267,7 @@ export function BlogsPage() {
                               )}
                             </div>
 
-                            <div className="mt-5 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-foreground">
+                            <div className="mt-4 sm:mt-5 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-foreground">
                               <span>Read Article</span>
                               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                             </div>
@@ -278,7 +276,6 @@ export function BlogsPage() {
                       </motion.div>
                     );
                   })}
-                </AnimatePresence>
               </div>
 
               {/* See More Button to Access All Blogs */}

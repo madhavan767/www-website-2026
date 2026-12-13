@@ -114,7 +114,8 @@ export function BlogDetailPage() {
   const shareUrl = getSubdomainUrl('blog', `/${post.slug}`);
   const encodedTitle = encodeURIComponent(post.title);
   const encodedUrl = encodeURIComponent(shareUrl);
-  const readTime = calculateReadingTime(post.content);
+  const articleBody = post.content || post.shortDescription || '';
+  const readTime = calculateReadingTime(articleBody);
   const formattedDate = post.createdAt
     ? new Date(post.createdAt).toLocaleDateString('en-US', {
         year: 'numeric',
@@ -159,10 +160,10 @@ export function BlogDetailPage() {
   };
 
   return (
-    <article className="pb-20">
+    <article className="pt-16 pb-16 sm:pb-20">
       {/* Featured Cover Image */}
       {post.featuredImage && (
-        <div className="w-full aspect-[16/10] sm:aspect-[21/9] max-h-[520px] overflow-hidden bg-secondary">
+        <div className="w-full aspect-[16/9] sm:aspect-[21/9] max-h-[520px] overflow-hidden bg-secondary">
           <img
             src={post.featuredImage}
             alt={post.title}
@@ -171,7 +172,7 @@ export function BlogDetailPage() {
         </div>
       )}
 
-      <div className="max-w-3xl mx-auto px-4 md:px-6 mt-8 md:mt-12">
+      <div className={`max-w-3xl mx-auto px-4 md:px-6 ${post.featuredImage ? 'mt-6 sm:mt-10' : 'mt-8 sm:mt-12'}`}>
         <div className="mb-4">
           <BackButton label="Back" />
         </div>
@@ -209,8 +210,8 @@ export function BlogDetailPage() {
         </div>
 
         {/* Rich Article Body with Clickable Links */}
-        <div className="mt-8">
-          <FormattedContent content={post.content} />
+        <div className="mt-6 sm:mt-8">
+          <FormattedContent content={articleBody} />
         </div>
 
         {/* Social Share Bar with Authentic App Icons & Copy Link */}
