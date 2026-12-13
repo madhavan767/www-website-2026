@@ -139,7 +139,10 @@ export function getCurrentSubdomain() {
     }
   }
 
-  // 3. Localhost subdomain matching: e.g. "careers.localhost", "web.localhost"
+  // 3. Localhost & alias matching: e.g. "careers.localhost", "web.localhost", "blogs.wwi.org.in"
+  if (hostname === `blogs.${PRIMARY_DOMAIN}` || hostname === 'blogs.localhost' || hostname.startsWith('blogs.')) {
+    return 'blog';
+  }
   for (const key of Object.keys(SUBDOMAINS)) {
     if (hostname === `${key}.localhost` || hostname.startsWith(`${key}.`)) {
       return key;

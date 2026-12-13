@@ -81,7 +81,7 @@ export function HomePage() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mt-4 sm:mt-6 text-base sm:text-lg text-muted-foreground"
           >
-            Innovating Web, Apps &amp; Beyond • Leading Tech Startup in AP
+            Engineering Scalable Web, Mobile &amp; AI Products for Modern Brands
           </motion.p>
 
           <motion.div
@@ -111,7 +111,7 @@ export function HomePage() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="mt-6 inline-flex items-center gap-2 text-xs text-muted-foreground border border-border rounded-full px-3 py-1.5"
           >
-            <Sparkles className="w-3 h-3" /> Tech Startup in AP • Web &amp; App Development • Promptwars X WWI
+            <Sparkles className="w-3 h-3" /> Product Engineering • Web &amp; Mobile Apps • AI &amp; Hackathons
           </motion.div>
         </div>
       </section>

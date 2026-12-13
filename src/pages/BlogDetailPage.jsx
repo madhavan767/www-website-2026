@@ -5,6 +5,7 @@ import { getBlogBySlug, subscribeToBlogs } from '../services/blogService';
 import { FormattedContent } from '../components/common/FormattedContent';
 import { SubdomainLink } from '../components/common/SubdomainLink';
 import { BackButton } from '../components/common/BackButton';
+import { getSubdomainUrl } from '../utils/subdomains';
 
 function calculateReadingTime(text) {
   if (!text) return 1;
@@ -109,22 +110,8 @@ export function BlogDetailPage() {
     );
   }
 
-  // Construct canonical universal URL so shared links always open the exact blog page
-  const getShareableUrl = () => {
-    if (typeof window === 'undefined') {
-      return `https://wwi.org.in/blogs/${post.slug}`;
-    }
-    const host = window.location.hostname.toLowerCase();
-    if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.localhost')) {
-      return `${window.location.protocol}//${window.location.host}/blogs/${post.slug}`;
-    }
-    if (host.endsWith('.vercel.app')) {
-      return `${window.location.origin}/blogs/${post.slug}`;
-    }
-    return `https://wwi.org.in/blogs/${post.slug}`;
-  };
-
-  const shareUrl = getShareableUrl();
+  // Construct canonical subdomain URL so copied and shared links always open on blog.wwi.org.in/<slug>
+  const shareUrl = getSubdomainUrl('blog', `/${post.slug}`);
   const encodedTitle = encodeURIComponent(post.title);
   const encodedUrl = encodeURIComponent(shareUrl);
   const readTime = calculateReadingTime(post.content);
@@ -135,6 +122,22 @@ export function BlogDetailPage() {
         day: 'numeric'
       })
     : null;
+
+  const handleNativeShare = async () => {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: post.title,
+          text: post.shortDescription || post.title,
+          url: shareUrl
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    handleCopyLink();
+  };
 
   const handleCopyLink = async () => {
     try {
@@ -244,6 +247,20 @@ export function BlogDetailPage() {
                 </>
               )}
             </button>
+
+            {/* Native OS / Other Apps Share */}
+            {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
+              <button
+                type="button"
+                onClick={handleNativeShare}
+                aria-label="Share via other apps"
+                title="Share via other apps"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-border bg-secondary hover:bg-foreground hover:text-background transition text-xs font-semibold text-foreground cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>More Apps</span>
+              </button>
+            )}
 
             {/* WhatsApp */}
             <a

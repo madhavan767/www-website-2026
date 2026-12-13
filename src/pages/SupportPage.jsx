@@ -3,19 +3,13 @@ import {
   Phone, 
   Mail, 
   ShieldCheck, 
-  Clock, 
   HelpCircle, 
   ChevronDown, 
   ChevronUp, 
-  Bot, 
-  ArrowRight,
-  Headphones,
-  CheckCircle2
+  ArrowRight
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Reveal } from '../components/common/Reveal';
-import { SupportChatbot } from '../components/support/SupportChatbot';
-import { companyData } from '../data/companyData';
 import { getSubdomainUrl } from '../utils/subdomains';
 
 const FAQS = [
@@ -48,38 +42,18 @@ export function SupportPage() {
     <>
       <PageHero
         title="Customer &amp; Technical Support"
-        description="Experience 24/7 intelligent assistance, direct engineering helplines, and guaranteed SLAs for all WWI digital platforms and services."
+        description="Direct engineering helplines, priority technical support, and guaranteed SLAs for all WWI digital platforms and services."
       />
 
       <div className="space-y-20 py-16 px-6 max-w-7xl mx-auto">
-        {/* Support Chatbot Interactive Section */}
-        <section id="chat-assistant">
-          <Reveal className="text-center mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-secondary text-muted-foreground border border-border mb-3">
-              <Bot className="w-3.5 h-3.5 text-foreground" />
-              Interactive Helpdesk
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Chat With WWI Support
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground max-w-xl mx-auto">
-              Get instant answers regarding web services, mobile apps, maintenance plans, SLAs, careers, or hackathons.
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <SupportChatbot />
-          </Reveal>
-        </section>
-
         {/* Support Channels Grid */}
         <section id="channels">
           <Reveal className="text-center mb-10">
-            <h3 className="text-2xl md:text-3xl font-bold tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
               Direct Support Channels
-            </h3>
+            </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Prefer speaking with a human? Connect directly with our engineering and operations team.
+              Connect directly with our engineering and operations team for priority assistance.
             </p>
           </Reveal>
 
