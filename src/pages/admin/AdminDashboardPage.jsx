@@ -75,8 +75,16 @@ import { getSharedItem, setSharedItem } from '../../utils/storageBridge';
 
 const AUTH_KEY = 'wwi_admin_auth_token';
 const PASSWORD_STORAGE_KEY = 'wwi_admin_password';
-const DEFAULT_INITIAL_PASSWORD = 'WWI@PR2026!';
-const DEFAULT_PASSWORDS = ['WWI@PR2026!', 'wwi2026', 'admin'];
+const DEFAULT_INITIAL_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'wwiPVTLTD@9326';
+const LEGACY_PASSWORDS = ['WWI@PR2026!', 'wwi2026', 'admin'];
+
+function getActiveAdminPassword() {
+  const storedPass = getSharedItem(PASSWORD_STORAGE_KEY, DEFAULT_INITIAL_PASSWORD);
+  if (!storedPass || LEGACY_PASSWORDS.includes(storedPass)) {
+    return DEFAULT_INITIAL_PASSWORD;
+  }
+  return storedPass;
+}
 
 export function AdminDashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -205,13 +213,13 @@ export function AdminDashboardPage() {
     }
   }, [isAuthenticated]);
 
-  // Handle Login: checks custom saved password or fallback default
+  // Handle Login: checks custom saved password or configured env default
   const handleLogin = (e) => {
     e.preventDefault();
-    const storedPass = getSharedItem(PASSWORD_STORAGE_KEY, DEFAULT_INITIAL_PASSWORD);
+    const activePass = getActiveAdminPassword();
     const inputClean = passwordInput.trim();
 
-    if (inputClean === storedPass || DEFAULT_PASSWORDS.includes(inputClean)) {
+    if (inputClean === activePass) {
       sessionStorage.setItem(AUTH_KEY, 'true');
       setIsAuthenticated(true);
       setAuthError('');
@@ -541,7 +549,7 @@ export function AdminDashboardPage() {
     setSettingsError('');
     setSettingsSuccess('');
 
-    const currentSavedPass = getSharedItem(PASSWORD_STORAGE_KEY, DEFAULT_INITIAL_PASSWORD);
+    const currentSavedPass = getActiveAdminPassword();
 
     if (oldPassword.trim() !== currentSavedPass) {
       setSettingsError('The old password you entered is incorrect. Please verify your current credentials.');
@@ -567,9 +575,9 @@ export function AdminDashboardPage() {
   };
 
   const handleResetPasswordDefault = () => {
-    if (window.confirm('Reset security password to default (WWI@PR2026!)?')) {
+    if (window.confirm('Reset security password to the configured default?')) {
       setSharedItem(PASSWORD_STORAGE_KEY, DEFAULT_INITIAL_PASSWORD);
-      setSettingsSuccess('Password reset to default (WWI@PR2026!).');
+      setSettingsSuccess('Password reset to the configured default.');
       setTimeout(() => setSettingsSuccess(''), 4000);
     }
   };
@@ -1801,7 +1809,7 @@ Or simply paste any direct URL like https://wwi.org.in and it will automatically
                   Change Login Password
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                  The initial default password is <code className="bg-secondary px-1.5 py-0.5 rounded font-mono font-bold text-foreground">WWI@PR2026!</code>. Enter your old password and specify your new credentials below.
+                  Enter your current password and specify your new credentials below.
                 </p>
               </div>
             </div>
@@ -1816,7 +1824,7 @@ Or simply paste any direct URL like https://wwi.org.in and it will automatically
                   required
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
-                  placeholder="Enter current password (e.g. WWI@PR2026!)..."
+                  placeholder="Enter current password..."
                   className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-foreground transition"
                 />
               </div>

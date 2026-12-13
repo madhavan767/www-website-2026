@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/sitemap.xml",
@@ -111,6 +110,10 @@
       "source": "/robots.txt",
       "has": [{ "type": "host", "value": "aboutus.wwi.org.in" }],
       "destination": "/robots/aboutus.txt"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
     },
     {
       "source": "/(.*)",

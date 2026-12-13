@@ -50,7 +50,7 @@ export function App() {
   const location = useLocation();
 
   // Admin routes take top priority across all host contexts and subdomains
-  if (location.pathname.startsWith('/admin')) {
+  if (location.pathname.startsWith('/admin') || location.pathname.startsWith('/dashboard')) {
     return (
       <ToastProvider>
         <div className="min-h-screen flex flex-col bg-background text-foreground">
@@ -62,6 +62,8 @@ export function App() {
               <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
               <Route path="/admin/login" element={<AdminDashboardPage />} />
               <Route path="/admin/*" element={<AdminDashboardPage />} />
+              <Route path="/dashboard" element={<Navigate to="/admin/dashboard" replace />} />
+              <Route path="/dashboard/*" element={<Navigate to="/admin/dashboard" replace />} />
             </Routes>
           </main>
           <Footer />
