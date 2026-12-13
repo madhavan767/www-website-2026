@@ -43,8 +43,8 @@ export function ContactForm() {
     if (values.phone.trim() && !PHONE_REGEX.test(values.phone.trim())) {
       errs.phone = "Please enter a valid phone number";
     }
-    if (!values.message.trim() || values.message.trim().length < 10) {
-      errs.message = "Message must be at least 10 characters";
+    if (!values.message.trim()) {
+      errs.message = "Please enter a message";
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;

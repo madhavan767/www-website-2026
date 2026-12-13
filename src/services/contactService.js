@@ -1,5 +1,5 @@
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-const DEFAULT_KEY = "7d86e3ee-ba58-4a6b-bc41-f9bc831d1a03";
+const DEFAULT_KEY = "d863ec54-aff6-409c-b334-6bec28d83652";
 
 export async function submitContactMessage(formData) {
   const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || DEFAULT_KEY;
