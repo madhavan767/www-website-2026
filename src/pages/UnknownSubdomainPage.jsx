@@ -1,6 +1,6 @@
 import React from 'react';
 import { AlertCircle, ArrowRight, Home } from 'lucide-react';
-import { CANONICAL_ORIGIN } from '../utils/subdomains';
+import { getSubdomainUrl } from '../utils/subdomains';
 
 export function UnknownSubdomainPage() {
   const currentHost = typeof window !== 'undefined' ? window.location.hostname : 'wwi.org.in';
@@ -22,13 +22,13 @@ export function UnknownSubdomainPage() {
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href={CANONICAL_ORIGIN}
+            href={getSubdomainUrl('main', '/')}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-semibold text-sm hover:opacity-90 transition shadow-xs"
           >
             <Home className="w-4 h-4" /> Go to Main Website
           </a>
           <a
-            href={`${CANONICAL_ORIGIN}/contact`}
+            href={getSubdomainUrl('contact', '/')}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-secondary border border-border text-foreground font-semibold text-sm hover:bg-secondary/80 transition"
           >
             Contact Support <ArrowRight className="w-4 h-4" />

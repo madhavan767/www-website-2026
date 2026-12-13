@@ -16,6 +16,7 @@ import {
   Camera
 } from 'lucide-react';
 import { useToast } from '../common/Toast';
+import { SubdomainLink } from '../common/SubdomainLink';
 import { submitJobApplication } from '../../services/applicationService';
 
 const initialPersonal = {
@@ -285,12 +286,13 @@ export function JobApplicationForm({ role = "General Application", jobId = null,
             <CheckCircle2 className="w-4 h-4" />
             I Know That / I've Noted My ID — Finish
           </button>
-          <a
-            href="/careers"
+          <SubdomainLink
+            subdomain="careers"
+            to="/"
             className="w-full sm:w-auto px-6 py-3 rounded-full bg-secondary text-foreground font-semibold text-sm hover:bg-secondary/80 transition text-center"
           >
             Browse Other Open Roles
-          </a>
+          </SubdomainLink>
         </div>
       </div>
     );

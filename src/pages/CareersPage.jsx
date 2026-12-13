@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ArrowDown,
   ArrowRight,
@@ -17,6 +16,7 @@ import {
 } from 'lucide-react';
 import { BackButton } from '../components/common/BackButton';
 import { Reveal } from '../components/common/Reveal';
+import { SubdomainLink } from '../components/common/SubdomainLink';
 import { getJobs, subscribeToJobs } from '../services/jobService';
 
 export function CareersPage() {
@@ -234,18 +234,20 @@ export function CareersPage() {
                       </div>
 
                       <div className="flex flex-wrap gap-2">
-                        <Link
-                          to={`/careers/${job.id}`}
+                        <SubdomainLink
+                          subdomain="careers"
+                          to={`/${job.id}`}
                           className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary transition"
                         >
                           View Details <FileText className="w-3.5 h-3.5" />
-                        </Link>
-                        <Link
-                          to={`/careers/${job.id}/apply`}
+                        </SubdomainLink>
+                        <SubdomainLink
+                          subdomain="careers"
+                          to={`/${job.id}/apply`}
                           className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-sm font-medium hover:opacity-90 transition"
                         >
                           Apply Now <Send className="w-3.5 h-3.5" />
-                        </Link>
+                        </SubdomainLink>
                       </div>
                     </div>
                   </Reveal>
@@ -260,12 +262,13 @@ export function CareersPage() {
                   <p className="mt-2 text-sm text-background/70 max-w-xl mx-auto">
                     We're always looking for talented people. Send us a general application and we'll reach out when a matching role opens up.
                   </p>
-                  <Link
-                    to="/careers/apply"
+                  <SubdomainLink
+                    subdomain="careers"
+                    to="/apply"
                     className="mt-6 inline-flex items-center gap-2 bg-background text-foreground rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
                   >
                     <Users className="w-4 h-4" /> Open General Application <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </SubdomainLink>
                 </div>
               </Reveal>
             </>

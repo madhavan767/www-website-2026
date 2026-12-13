@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { SubdomainLink } from '../components/common/SubdomainLink';
 
 export function NotFoundPage() {
   return (
@@ -16,12 +16,13 @@ export function NotFoundPage() {
         <p className="mt-3 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
-        <Link
+        <SubdomainLink
+          subdomain="main"
           to="/"
           className="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
         >
           Back to Home
-        </Link>
+        </SubdomainLink>
       </motion.div>
     </div>
   );

@@ -196,8 +196,10 @@ export function getSubdomainUrl(subdomainKey, path = '/') {
     if (!subdomainKey || subdomainKey === 'main') {
       return `${window.location.origin}${normalizedPath}`;
     }
-    const glue = normalizedPath.includes('?') ? '&' : '?';
-    return `${window.location.origin}${normalizedPath}${glue}subdomain=${subdomainKey}`;
+    const [pathPart, hashPart] = normalizedPath.split('#');
+    const glue = pathPart.includes('?') ? '&' : '?';
+    const hashSuffix = hashPart ? `#${hashPart}` : '';
+    return `${window.location.origin}${pathPart}${glue}subdomain=${subdomainKey}${hashSuffix}`;
   }
 
   // Production absolute HTTPS URLs

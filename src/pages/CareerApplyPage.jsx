@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 import { BackButton } from '../components/common/BackButton';
 import { Reveal } from '../components/common/Reveal';
 import { JobApplicationForm } from '../components/careers/JobApplicationForm';
 import { getJobById, subscribeToJobs } from '../services/jobService';
+import { getCurrentSubdomain, getSubdomainUrl } from '../utils/subdomains';
 
 export function CareerApplyPage() {
   const { jobId } = useParams();
@@ -21,9 +22,19 @@ export function CareerApplyPage() {
     }
   }, [jobId]);
 
+  const currentSubdomain = getCurrentSubdomain();
   const roleTitle = job ? job.title : "General Application";
-  const backPath = job ? `/careers/${job.id}` : "/careers";
-  const backLabel = job ? "Back to role details" : "Back to Careers";
+  const targetSubdomainPath = job ? `/${job.id}` : "/";
+
+  const handleApplicationSuccess = () => {
+    if (currentSubdomain === 'careers') {
+      const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const hasOverride = searchParams && (searchParams.has('subdomain') || searchParams.has('host'));
+      navigate(hasOverride ? `${targetSubdomainPath}?subdomain=careers` : targetSubdomainPath);
+    } else {
+      window.location.href = getSubdomainUrl('careers', targetSubdomainPath);
+    }
+  };
 
   return (
     <>
@@ -79,7 +90,7 @@ export function CareerApplyPage() {
           <JobApplicationForm
             role={roleTitle}
             jobId={jobId}
-            onSuccess={() => navigate(backPath)}
+            onSuccess={handleApplicationSuccess}
           />
         </div>
       </section>

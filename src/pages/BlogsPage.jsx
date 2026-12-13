@@ -4,13 +4,11 @@ import { ArrowRight, Calendar, Search, X, Sparkles, ChevronDown, ChevronUp } fro
 import { PageHero } from '../components/common/PageHero';
 import { SubdomainLink } from '../components/common/SubdomainLink';
 import { getBlogs, subscribeToBlogs } from '../services/blogService';
-import { getCurrentSubdomain } from '../utils/subdomains';
 
 export function BlogsPage() {
   const [posts, setPosts] = useState(() => getBlogs({ includeHidden: false }));
   const [searchKeyword, setSearchKeyword] = useState('');
   const [showAll, setShowAll] = useState(false);
-  const currentSubdomain = getCurrentSubdomain();
 
   useEffect(() => {
     // Initial fetch and real-time subscription
@@ -206,7 +204,7 @@ export function BlogsPage() {
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <AnimatePresence mode="popLayout">
                   {displayedPosts.map((post, idx) => {
-                    const postUrl = currentSubdomain === 'blog' ? `/${post.slug}` : `/blogs/${post.slug}`;
+                    const postUrl = `/${post.slug}`;
                     const formattedDate = post.createdAt
                       ? new Date(post.createdAt).toLocaleDateString('en-US', {
                           year: 'numeric',

@@ -1,13 +1,14 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { SubdomainLink } from './SubdomainLink';
 
 export function CTASection({
   title,
   description,
   ctaLabel = "Get In Touch",
-  ctaTo = "/contact"
+  ctaSubdomain = "contact",
+  ctaTo = "/"
 }) {
   return (
     <section className="px-6 py-20">
@@ -17,12 +18,13 @@ export function CTASection({
           {description && (
             <p className="mt-3 text-background/70 max-w-2xl mx-auto">{description}</p>
           )}
-          <Link
+          <SubdomainLink
+            subdomain={ctaSubdomain}
             to={ctaTo}
             className="mt-8 inline-flex items-center gap-2 bg-background text-foreground rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
           >
             {ctaLabel} <ArrowRight className="w-4 h-4" />
-          </Link>
+          </SubdomainLink>
         </Reveal>
       </div>
     </section>

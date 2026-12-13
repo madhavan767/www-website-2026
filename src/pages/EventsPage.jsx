@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { SubdomainLink } from '../components/common/SubdomainLink';
 import { 
   Trophy, 
   Sparkles, 
@@ -211,12 +211,13 @@ export function EventsPage() {
                       <Bell className="w-4 h-4" />
                       Notify Me
                     </button>
-                    <Link
-                      to="/contact?subject=Hackathon+Partnership"
+                    <SubdomainLink
+                      subdomain="contact"
+                      to="/?subject=Hackathon+Partnership"
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white transition text-sm"
                     >
                       Partner with Us <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    </SubdomainLink>
                   </div>
                 </div>
               </div>
@@ -578,18 +579,20 @@ export function EventsPage() {
                 We collaborate with colleges, developer ecosystems, and enterprises to design, manage, and promote premier hackathons, tech bootcamps, and developer challenges.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link
-                  to="/contact"
+                <SubdomainLink
+                  subdomain="contact"
+                  to="/"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:opacity-90 transition text-sm"
                 >
                   Get in Touch to Collaborate <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/about"
+                </SubdomainLink>
+                <SubdomainLink
+                  subdomain="aboutus"
+                  to="/"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary hover:bg-secondary/80 text-foreground font-medium transition text-sm"
                 >
                   Learn More About WWI
-                </Link>
+                </SubdomainLink>
               </div>
             </div>
           </Reveal>

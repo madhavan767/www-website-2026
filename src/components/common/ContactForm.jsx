@@ -16,7 +16,11 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d][\d\s\-()]{6,}$/;
 
 export function ContactForm() {
-  const [values, setValues] = useState(initialValues);
+  const [values, setValues] = useState(() => {
+    if (typeof window === "undefined") return initialValues;
+    const subjectParam = new URLSearchParams(window.location.search).get("subject");
+    return subjectParam ? { ...initialValues, subject: subjectParam } : initialValues;
+  });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const toast = useToast();

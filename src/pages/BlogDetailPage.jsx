@@ -5,7 +5,6 @@ import { getBlogBySlug, subscribeToBlogs } from '../services/blogService';
 import { FormattedContent } from '../components/common/FormattedContent';
 import { SubdomainLink } from '../components/common/SubdomainLink';
 import { BackButton } from '../components/common/BackButton';
-import { getCurrentSubdomain } from '../utils/subdomains';
 
 function calculateReadingTime(text) {
   if (!text) return 1;
@@ -51,7 +50,6 @@ function FacebookIcon({ className = "w-4 h-4" }) {
 
 export function BlogDetailPage() {
   const { slug } = useParams();
-  const currentSubdomain = getCurrentSubdomain();
   const [post, setPost] = useState(() => getBlogBySlug(slug));
   const [isResolving, setIsResolving] = useState(() => !getBlogBySlug(slug));
   const [copied, setCopied] = useState(false);
@@ -78,7 +76,7 @@ export function BlogDetailPage() {
     return unsubscribe;
   }, [slug]);
 
-  const allPostsUrl = currentSubdomain === 'blog' ? '/' : '/blogs';
+  const allPostsUrl = '/';
 
   if (isResolving && !post) {
     return (

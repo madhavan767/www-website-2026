@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { getSubdomainUrl } from '../../utils/subdomains';
 
 /**
  * BackButton
@@ -13,7 +14,7 @@ export function BackButton({ label = "Back", className = "" }) {
       window.history.back();
     } else {
       // Safe fallback if opened in a fresh tab with no prior history
-      window.location.href = "https://wwi.org.in";
+      window.location.href = getSubdomainUrl('main', '/');
     }
   };
 

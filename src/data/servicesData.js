@@ -3,37 +3,43 @@ export const homeServices = [
     iconName: "Globe",
     title: "Web Development",
     desc: "Custom web development tailored for business scale with modern React runtimes, API integrations, and cloud architectures.",
-    to: "/services/web"
+    subdomain: "web",
+    to: "/"
   },
   {
     iconName: "Smartphone",
     title: "App Development",
     desc: "Native Android & cross-platform mobile app development with Kotlin, Flutter, and React Native for fluid user experiences.",
-    to: "/services/app"
+    subdomain: "android",
+    to: "/"
   },
   {
     iconName: "Sparkles",
     title: "Hackathons & Events",
     desc: "Flagship competitive hackathons like Promptwars X WWI in partnership with Google for Developers and Hack2skill.",
-    to: "/events"
+    subdomain: "events",
+    to: "/"
   },
   {
     iconName: "Wrench",
     title: "Maintenance & Support",
     desc: "Ongoing technical support for your website and apps to ensure optimal performance, SLAs, and reliability.",
-    to: "/services/maintenance"
+    subdomain: "maintenance",
+    to: "/"
   },
   {
     iconName: "Package",
     title: "Our Products",
     desc: "Innovative homegrown digital platforms designed to solve real-world problems and enhance productivity.",
+    subdomain: "main",
     to: "/products"
   },
   {
     iconName: "Sparkles",
     title: "The Social Sphere",
     desc: "AI-powered content creation & social media management to scale your brand presence with ease.",
-    to: "/services/social-sphere"
+    subdomain: "socialsphere",
+    to: "/"
   }
 ];
 

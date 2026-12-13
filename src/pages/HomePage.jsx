@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { SubdomainLink } from '../components/common/SubdomainLink';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -96,12 +96,13 @@ export function HomePage() {
             >
               Explore Our Services <ArrowRight className="w-4 h-4" />
             </a>
-            <Link
-              to="/contact"
+            <SubdomainLink
+              subdomain="contact"
+              to="/"
               className="inline-flex items-center gap-2 border border-border rounded-full px-5 py-2.5 text-sm font-medium hover:bg-secondary transition"
             >
               Get In Touch
-            </Link>
+            </SubdomainLink>
           </motion.div>
 
           <motion.div
@@ -130,7 +131,8 @@ export function HomePage() {
               const IconComp = iconMap[service.iconName] || Globe;
               return (
                 <Reveal key={service.title} delay={idx * 0.05}>
-                  <Link
+                  <SubdomainLink
+                    subdomain={service.subdomain || 'main'}
                     to={service.to}
                     className="group block h-full p-7 rounded-2xl bg-card border border-border hover:border-foreground/40 hover:-translate-y-1 transition-all"
                   >
@@ -142,7 +144,7 @@ export function HomePage() {
                     <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium group-hover:gap-2 transition-all">
                       Learn more <ArrowRight className="w-3.5 h-3.5" />
                     </span>
-                  </Link>
+                  </SubdomainLink>
                 </Reveal>
               );
             })}
@@ -200,12 +202,13 @@ export function HomePage() {
                   </p>
                 </div>
                 <div className="mt-6">
-                  <Link
-                    to="/about"
+                  <SubdomainLink
+                    subdomain="aboutus"
+                    to="/"
                     className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-sm"
                   >
                     Get there <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </SubdomainLink>
                 </div>
               </div>
             </Reveal>
@@ -267,12 +270,13 @@ export function HomePage() {
                   </p>
                 </div>
                 <div className="mt-6">
-                  <Link
-                    to="/careers"
+                  <SubdomainLink
+                    subdomain="careers"
+                    to="/"
                     className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-sm"
                   >
                     Explore Careers at WWI <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </SubdomainLink>
                 </div>
               </div>
             </Reveal>
@@ -291,18 +295,20 @@ export function HomePage() {
               Join forces with Work Wizards Innovations and bring your vision to life.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 justify-center">
-              <Link
-                to="/contact"
+              <SubdomainLink
+                subdomain="contact"
+                to="/"
                 className="inline-flex items-center gap-2 bg-background text-foreground rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
               >
                 Work With Us <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/careers"
+              </SubdomainLink>
+              <SubdomainLink
+                subdomain="careers"
+                to="/"
                 className="inline-flex items-center border border-background/30 rounded-full px-5 py-2.5 text-sm font-medium hover:bg-background/10 transition"
               >
                 Join the Journey
-              </Link>
+              </SubdomainLink>
             </div>
 
             <div className="mt-12 grid grid-cols-2 gap-6 max-w-xl mx-auto pt-10 border-t border-background/15 text-center">

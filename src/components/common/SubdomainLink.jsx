@@ -40,8 +40,23 @@ export function SubdomainLink({
 
   // Same host: SPA client-side routing
   if (currentSubdomain === targetSubdomain) {
+    let spaPath = path;
+    if (typeof window !== 'undefined' && targetSubdomain !== 'main') {
+      const searchParams = new URLSearchParams(window.location.search);
+      const paramOverride = searchParams.get('subdomain') || searchParams.get('host');
+      if (paramOverride) {
+        const [pathPart, hashPart] = path.split('#');
+        const pathParams = new URLSearchParams(pathPart.includes('?') ? pathPart.split('?')[1] : '');
+        if (!pathParams.has('subdomain') && !pathParams.has('host')) {
+          const glue = pathPart.includes('?') ? '&' : '?';
+          const hashSuffix = hashPart ? `#${hashPart}` : '';
+          spaPath = `${pathPart}${glue}subdomain=${encodeURIComponent(targetSubdomain)}${hashSuffix}`;
+        }
+      }
+    }
+
     return (
-      <Link to={path} className={className} onClick={onClick} {...rest}>
+      <Link to={spaPath} className={className} onClick={onClick} {...rest}>
         {children}
       </Link>
     );

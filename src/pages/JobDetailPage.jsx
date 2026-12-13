@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Sparkles,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Reveal } from '../components/common/Reveal';
 import { BackButton } from '../components/common/BackButton';
+import { SubdomainLink } from '../components/common/SubdomainLink';
 import { getJobById, subscribeToJobs } from '../services/jobService';
 
 export function JobDetailPage() {
@@ -61,12 +62,13 @@ export function JobDetailPage() {
           <p className="mt-2 text-sm text-muted-foreground">
             The job opening you are looking for is no longer active.
           </p>
-          <Link
-            to="/careers"
+          <SubdomainLink
+            subdomain="careers"
+            to="/"
             className="mt-6 inline-flex items-center gap-2 bg-foreground text-background rounded-full px-5 py-2 text-sm"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Careers
-          </Link>
+          </SubdomainLink>
         </div>
       </div>
     );
@@ -172,12 +174,13 @@ export function JobDetailPage() {
               <p className="mt-3 text-sm text-muted-foreground">
                 The application opens as a full page so you can complete the form without losing your place.
               </p>
-              <Link
-                to={`/careers/${job.id}/apply`}
+              <SubdomainLink
+                subdomain="careers"
+                to={`/${job.id}/apply`}
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background hover:opacity-90 transition"
               >
                 Apply Now <Send className="w-4 h-4" />
-              </Link>
+              </SubdomainLink>
             </div>
           </aside>
         </div>
