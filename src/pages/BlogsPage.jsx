@@ -5,7 +5,7 @@ import { PageHero } from '../components/common/PageHero';
 import { SubdomainLink } from '../components/common/SubdomainLink';
 import { getBlogs, subscribeToBlogs, resolveBlogImageUrl } from '../services/blogService';
 
-const INITIAL_VISIBLE_LIMIT = 12;
+const PAGE_SIZE = 12;
 
 function BlogCardImage({ src, alt, eager = false }) {
   const [hasError, setHasError] = useState(false);
@@ -41,7 +41,8 @@ function BlogCardImage({ src, alt, eager = false }) {
 export function BlogsPage() {
   const [posts, setPosts] = useState(() => getBlogs({ includeHidden: false }));
   const [searchKeyword, setSearchKeyword] = useState('');
-  const [showAll, setShowAll] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
     // Initial fetch and real-time subscription
@@ -51,6 +52,11 @@ export function BlogsPage() {
     });
     return unsubscribe;
   }, []);
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [searchKeyword, selectedCategory]);
 
   // Collect all unique keywords / topics from all posts
   const availableKeywords = useMemo(() => {
@@ -63,11 +69,16 @@ export function BlogsPage() {
     return Array.from(set);
   }, [posts]);
 
-  // Search posts by keyword across title, category, description, author, and content
+  // Filter by selected category pill + search keyword across title, category, description, author, and content
   const searchedPosts = useMemo(() => {
-    if (!searchKeyword.trim()) return posts;
+    const catQuery = selectedCategory.trim().toLowerCase();
     const query = searchKeyword.trim().toLowerCase();
+
     return posts.filter((p) => {
+      if (catQuery && (p.category || '').trim().toLowerCase() !== catQuery) {
+        return false;
+      }
+      if (!query) return true;
       const title = (p.title || '').toLowerCase();
       const category = (p.category || '').toLowerCase();
       const desc = (p.shortDescription || '').toLowerCase();
@@ -81,21 +92,19 @@ export function BlogsPage() {
         content.includes(query)
       );
     });
-  }, [posts, searchKeyword]);
+  }, [posts, searchKeyword, selectedCategory]);
 
-  // Show up to 12 blogs by default so all recent articles are immediately visible on mobile & desktop
   const displayedPosts = useMemo(() => {
-    if (showAll || searchedPosts.length <= INITIAL_VISIBLE_LIMIT) {
-      return searchedPosts;
-    }
-    return searchedPosts.slice(0, INITIAL_VISIBLE_LIMIT);
-  }, [searchedPosts, showAll]);
+    return searchedPosts.slice(0, visibleCount);
+  }, [searchedPosts, visibleCount]);
 
-  const hasMore = searchedPosts.length > INITIAL_VISIBLE_LIMIT;
-  const remainingCount = Math.max(0, searchedPosts.length - INITIAL_VISIBLE_LIMIT);
+  const hasMore = searchedPosts.length > visibleCount;
+  const remainingCount = Math.max(0, searchedPosts.length - visibleCount);
+  const nextBatchSize = Math.min(PAGE_SIZE, remainingCount);
 
   const handleClearSearch = () => {
     setSearchKeyword('');
+    setSelectedCategory('');
   };
 
   return (
@@ -153,9 +162,14 @@ export function BlogsPage() {
                   Showing{' '}
                   <span className="font-semibold text-foreground">
                     {displayedPosts.length}
-                    {!showAll && hasMore ? ` of ${searchedPosts.length}` : ''}
+                    {displayedPosts.length < searchedPosts.length ? ` of ${searchedPosts.length}` : ''}
                   </span>{' '}
                   {searchedPosts.length === 1 ? 'article' : 'articles'}
+                  {selectedCategory && (
+                    <span className="ml-1 text-foreground/80 font-medium">
+                      in {selectedCategory}
+                    </span>
+                  )}
                   {searchKeyword && (
                     <span className="ml-1 text-foreground/80 font-medium">
                       for keyword "{searchKeyword}"
@@ -168,13 +182,13 @@ export function BlogsPage() {
               {availableKeywords.length > 0 && (
                 <div className="flex items-center gap-2 flex-wrap pt-1">
                   <span className="text-xs font-medium text-muted-foreground mr-1">
-                    Keywords:
+                    Topics:
                   </span>
                   <button
                     type="button"
                     onClick={handleClearSearch}
                     className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
-                      !searchKeyword.trim()
+                      !selectedCategory && !searchKeyword.trim()
                         ? 'bg-foreground text-background border-foreground shadow-xs'
                         : 'bg-card text-muted-foreground border-border hover:border-foreground/40 hover:text-foreground'
                     }`}
@@ -182,18 +196,15 @@ export function BlogsPage() {
                     All ({posts.length})
                   </button>
                   {availableKeywords.map((kw) => {
-                    const isActive = searchKeyword.trim().toLowerCase() === kw.toLowerCase();
+                    const isActive = selectedCategory.trim().toLowerCase() === kw.toLowerCase();
                     const count = posts.filter((p) => {
-                      const query = kw.toLowerCase();
-                      const category = (p.category || '').toLowerCase();
-                      const title = (p.title || '').toLowerCase();
-                      return category.includes(query) || title.includes(query);
+                      return (p.category || '').trim().toLowerCase() === kw.toLowerCase();
                     }).length;
                     return (
                       <button
                         key={kw}
                         type="button"
-                        onClick={() => setSearchKeyword(kw)}
+                        onClick={() => setSelectedCategory(isActive ? '' : kw)}
                         className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
                           isActive
                             ? 'bg-foreground text-background border-foreground shadow-xs'
@@ -302,23 +313,33 @@ export function BlogsPage() {
                   })}
               </div>
 
-              {/* See More Button to Access All Blogs */}
-              {hasMore && (
-                <div className="mt-12 text-center">
-                  {!showAll ? (
+              {/* Pagination Controls to Browse All Blogs */}
+              {(hasMore || visibleCount > PAGE_SIZE) && (
+                <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-3">
+                  {hasMore && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-md group cursor-pointer"
+                      >
+                        <span>Load {nextBatchSize} More ({remainingCount} remaining)</span>
+                        <ChevronDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount(searchedPosts.length)}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-foreground text-xs sm:text-sm font-medium hover:border-foreground/40 active:scale-95 transition-all shadow-xs cursor-pointer"
+                      >
+                        <span>Show All ({searchedPosts.length})</span>
+                      </button>
+                    </>
+                  )}
+                  {!hasMore && visibleCount > PAGE_SIZE && (
                     <button
                       type="button"
-                      onClick={() => setShowAll(true)}
-                      className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-foreground text-background text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-md group cursor-pointer"
-                    >
-                      <span>See More ({remainingCount} more {remainingCount === 1 ? 'blog' : 'blogs'})</span>
-                      <ChevronDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setShowAll(false)}
-                      className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-card border border-border text-foreground text-sm font-medium hover:border-foreground/40 active:scale-95 transition-all shadow-xs group cursor-pointer"
+                      onClick={() => setVisibleCount(PAGE_SIZE)}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border text-foreground text-xs sm:text-sm font-medium hover:border-foreground/40 active:scale-95 transition-all shadow-xs group cursor-pointer"
                     >
                       <span>Show Less</span>
                       <ChevronUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />

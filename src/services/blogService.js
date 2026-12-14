@@ -8,6 +8,7 @@ import { blogsData as initialBlogsData } from '../data/blogsData.js';
 import { getSharedItem, setSharedItem, removeSharedItem, subscribeSharedKey } from '../utils/storageBridge.js';
 
 const STORAGE_KEY = 'wwi_blogs_store_v2';
+const DELETED_SEEDS_KEY = 'wwi_blogs_deleted_v2';
 const EVENT_NAME = 'wwi_blogs_updated';
 
 // Helper to sanitize slugs
@@ -52,6 +53,15 @@ const LEGACY_DUPLICATE_SEED_IMAGES = {
   'native-cross-platform-app-development': '/assets/images/promptwars-video-thumbnail.jpg'
 };
 
+const LEGACY_REPEATED_EXCEL_IMAGES = new Set([
+  'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=85',
+  'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=85',
+  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85',
+  'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85',
+  'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=85',
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85'
+]);
+
 /**
  * Normalizes blog image URLs (local asset paths with spaces, Google Drive share links, etc.)
  * so images load reliably across desktop and mobile browsers.
@@ -82,6 +92,27 @@ export function resolveBlogImageUrl(rawUrl) {
   return trimmed;
 }
 
+function getDeletedSeedIds() {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = localStorage.getItem(DELETED_SEEDS_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function addDeletedSeedId(idOrSlug) {
+  if (typeof window === 'undefined' || !idOrSlug) return;
+  try {
+    const set = getDeletedSeedIds();
+    set.add(idOrSlug);
+    localStorage.setItem(DELETED_SEEDS_KEY, JSON.stringify(Array.from(set)));
+  } catch {}
+}
+
 function hydrateBlogRecords(data) {
   const seedByKey = new Map();
   initialBlogsData.forEach((seed) => {
@@ -89,18 +120,27 @@ function hydrateBlogRecords(data) {
     if (seed.id) seedByKey.set(seed.id, seed);
   });
 
-  return data.map((b, idx) => {
+  const deletedSeeds = getDeletedSeedIds();
+  const seenKeys = new Set();
+
+  const hydrated = data.map((b, idx) => {
     const seedMatch = seedByKey.get(b.slug) || seedByKey.get(b.id);
     const legacyDuplicateImg = LEGACY_DUPLICATE_SEED_IMAGES[b.slug] || LEGACY_DUPLICATE_SEED_IMAGES[b.id];
+    const isLegacyExcelRepeated = b.featuredImage && (LEGACY_REPEATED_EXCEL_IMAGES.has(b.featuredImage) || b.featuredImage.includes('loremflickr.com'));
     const rawImage =
-      seedMatch && (!b.featuredImage || b.featuredImage === legacyDuplicateImg)
+      seedMatch && (!b.featuredImage || b.featuredImage === legacyDuplicateImg || isLegacyExcelRepeated)
         ? seedMatch.featuredImage
         : b.featuredImage || '';
 
+    const id = b.id || b.slug || `blog-${idx}-${Date.now()}`;
+    const slug = b.slug || generateSlug(b.title || `post-${idx}`);
+    seenKeys.add(id);
+    seenKeys.add(slug);
+
     return {
       ...b,
-      id: b.id || b.slug || `blog-${idx}-${Date.now()}`,
-      slug: b.slug || generateSlug(b.title || `post-${idx}`),
+      id,
+      slug,
       featuredImage: resolveBlogImageUrl(rawImage),
       shortDescription: b.shortDescription || (seedMatch ? seedMatch.shortDescription : ''),
       content: b.content || (seedMatch ? seedMatch.content : ''),
@@ -109,6 +149,25 @@ function hydrateBlogRecords(data) {
       updatedAt: b.updatedAt || b.createdAt || new Date().toISOString()
     };
   });
+
+  // Merge any built-in seed blogs not yet present in cached storage (e.g. newly added Excel dataset)
+  initialBlogsData.forEach((seed, idx) => {
+    const sId = seed.id || seed.slug;
+    const sSlug = seed.slug || generateSlug(seed.title || `post-${idx}`);
+    if (!seenKeys.has(sId) && !seenKeys.has(sSlug) && !deletedSeeds.has(sId) && !deletedSeeds.has(sSlug)) {
+      hydrated.push({
+        ...seed,
+        id: sId,
+        slug: sSlug,
+        featuredImage: resolveBlogImageUrl(seed.featuredImage),
+        hidden: !!seed.hidden,
+        createdAt: seed.createdAt || new Date().toISOString(),
+        updatedAt: seed.updatedAt || seed.createdAt || new Date().toISOString()
+      });
+    }
+  });
+
+  return hydrated;
 }
 
 // Initialize store
@@ -308,6 +367,12 @@ export function toggleBlogVisibility(id) {
 export function deleteBlog(id) {
   if (!id) return false;
   const posts = initializeStore();
+  const target = posts.find(p => p.id === id || p.slug === id);
+  if (target) {
+    if (target.id) addDeletedSeedId(target.id);
+    if (target.slug) addDeletedSeedId(target.slug);
+  }
+  addDeletedSeedId(id);
   const updated = posts.filter(p => p.id !== id && p.slug !== id);
   saveStore(updated);
   return true;
@@ -318,6 +383,7 @@ export function deleteBlog(id) {
  */
 export function resetBlogsToDefault() {
   if (typeof window === 'undefined') return;
+  localStorage.removeItem(DELETED_SEEDS_KEY);
   removeSharedItem(STORAGE_KEY);
   localStorage.removeItem(`${STORAGE_KEY}_initialized`);
   const seeded = seedDefaultBlogs();

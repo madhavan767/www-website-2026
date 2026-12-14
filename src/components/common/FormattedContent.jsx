@@ -92,24 +92,32 @@ export function FormattedContent({ content, className = '' }) {
 }
 
 /**
- * Parses **bold**, markdown [text](url), and raw URLs into formatted inline elements.
+ * Parses **bold**, *italic*, markdown [text](url), and raw URLs into formatted inline elements.
  */
 function renderInlineFormatting(text) {
-  const boldRegex = /\*\*([^*]+)\*\*/g;
+  const tokenRegex = /\*\*([^*]+)\*\*|\*([^*\n]+)\*/g;
   const parts = [];
   let lastIdx = 0;
   let match;
 
-  while ((match = boldRegex.exec(text)) !== null) {
+  while ((match = tokenRegex.exec(text)) !== null) {
     if (match.index > lastIdx) {
       parts.push(...wrapLinks(text.slice(lastIdx, match.index), `t-${lastIdx}`));
     }
-    parts.push(
-      <strong key={`b-${match.index}`} className="font-semibold text-foreground">
-        {wrapLinks(match[1], `bi-${match.index}`)}
-      </strong>
-    );
-    lastIdx = boldRegex.lastIndex;
+    if (match[1] !== undefined) {
+      parts.push(
+        <strong key={`b-${match.index}`} className="font-semibold text-foreground">
+          {wrapLinks(match[1], `bi-${match.index}`)}
+        </strong>
+      );
+    } else if (match[2] !== undefined) {
+      parts.push(
+        <em key={`i-${match.index}`} className="italic text-muted-foreground">
+          {wrapLinks(match[2], `ii-${match.index}`)}
+        </em>
+      );
+    }
+    lastIdx = tokenRegex.lastIndex;
   }
 
   if (lastIdx < text.length) {
