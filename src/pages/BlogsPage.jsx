@@ -3,7 +3,40 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Calendar, Search, X, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { SubdomainLink } from '../components/common/SubdomainLink';
-import { getBlogs, subscribeToBlogs } from '../services/blogService';
+import { getBlogs, subscribeToBlogs, resolveBlogImageUrl } from '../services/blogService';
+
+const INITIAL_VISIBLE_LIMIT = 12;
+
+function BlogCardImage({ src, alt, eager = false }) {
+  const [hasError, setHasError] = useState(false);
+  const resolvedSrc = resolveBlogImageUrl(src);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [resolvedSrc]);
+
+  if (!resolvedSrc || hasError) {
+    return (
+      <div className="relative w-full aspect-[16/9] bg-secondary border-b border-border/60 flex items-center justify-center text-xs text-muted-foreground font-mono shrink-0">
+        WWI Editorial
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative w-full aspect-[16/9] overflow-hidden bg-secondary border-b border-border/60 shrink-0">
+      <img
+        src={resolvedSrc}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setHasError(true)}
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+  );
+}
 
 export function BlogsPage() {
   const [posts, setPosts] = useState(() => getBlogs({ includeHidden: false }));
@@ -50,16 +83,16 @@ export function BlogsPage() {
     });
   }, [posts, searchKeyword]);
 
-  // Top 3 blogs on top initially, or all blogs when "See More" is clicked
+  // Show up to 12 blogs by default so all recent articles are immediately visible on mobile & desktop
   const displayedPosts = useMemo(() => {
-    if (showAll || searchedPosts.length <= 3) {
+    if (showAll || searchedPosts.length <= INITIAL_VISIBLE_LIMIT) {
       return searchedPosts;
     }
-    return searchedPosts.slice(0, 3);
+    return searchedPosts.slice(0, INITIAL_VISIBLE_LIMIT);
   }, [searchedPosts, showAll]);
 
-  const hasMore = searchedPosts.length > 3;
-  const remainingCount = Math.max(0, searchedPosts.length - 3);
+  const hasMore = searchedPosts.length > INITIAL_VISIBLE_LIMIT;
+  const remainingCount = Math.max(0, searchedPosts.length - INITIAL_VISIBLE_LIMIT);
 
   const handleClearSearch = () => {
     setSearchKeyword('');
@@ -76,7 +109,7 @@ export function BlogsPage() {
         <div className="max-w-6xl mx-auto">
           {/* Search Keyword for Blog */}
           {posts.length > 0 && (
-            <div className="mb-10 space-y-4">
+            <div className="mb-8 sm:mb-10 space-y-4">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 {/* Search Keyword Input */}
                 <div className="w-full md:max-w-md">
@@ -225,20 +258,11 @@ export function BlogsPage() {
                           to={postUrl}
                           className="group rounded-2xl bg-card border border-border overflow-hidden hover:border-foreground/40 hover:shadow-md transition-all h-full flex flex-col"
                         >
-                          {post.featuredImage ? (
-                            <div className="w-full aspect-[16/9] overflow-hidden bg-secondary shrink-0">
-                              <img
-                                src={post.featuredImage}
-                                alt={post.title}
-                                loading="lazy"
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
-                            </div>
-                          ) : (
-                            <div className="w-full aspect-[16/9] bg-secondary flex items-center justify-center text-xs text-muted-foreground font-mono shrink-0">
-                              WWI Editorial
-                            </div>
-                          )}
+                          <BlogCardImage
+                            src={post.featuredImage}
+                            alt={post.title}
+                            eager={idx < 4}
+                          />
 
                           <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                             <div>

@@ -27,10 +27,10 @@ export function WebServicesPage() {
       />
 
       {/* High-End Technologies */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">High-End Technologies</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">High-End Technologies</h2>
             <p className="mt-3 text-muted-foreground">
               We leverage the most powerful and modern frameworks to build robust, scalable web applications
             </p>
@@ -52,10 +52,10 @@ export function WebServicesPage() {
       </section>
 
       {/* What We Deliver */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">What We Deliver</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">What We Deliver</h2>
           </Reveal>
 
           <div className="grid gap-5 sm:grid-cols-2">
@@ -80,10 +80,10 @@ export function WebServicesPage() {
       </section>
 
       {/* Our Development Process */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-4xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Our Development Process</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Our Development Process</h2>
             <p className="mt-3 text-muted-foreground">
               A proven methodology that ensures quality and timely delivery
             </p>
@@ -92,7 +92,7 @@ export function WebServicesPage() {
           <div className="space-y-3">
             {webProcess.map(([title, desc], idx) => (
               <Reveal key={title} delay={idx * 0.04}>
-                <div className="flex items-center gap-5 p-5 rounded-2xl bg-card border border-border">
+                <div className="flex items-center gap-3.5 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-card border border-border">
                   <div className="w-10 h-10 grid place-items-center rounded-full bg-foreground text-background text-sm font-bold shrink-0">
                     {String(idx + 1).padStart(2, "0")}
                   </div>

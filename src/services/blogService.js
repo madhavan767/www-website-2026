@@ -52,6 +52,65 @@ const LEGACY_DUPLICATE_SEED_IMAGES = {
   'native-cross-platform-app-development': '/assets/images/promptwars-video-thumbnail.jpg'
 };
 
+/**
+ * Normalizes blog image URLs (local asset paths with spaces, Google Drive share links, etc.)
+ * so images load reliably across desktop and mobile browsers.
+ */
+export function resolveBlogImageUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+
+  // Convert Google Drive share links to direct image thumbnail endpoints
+  const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveFileMatch && driveFileMatch[1]) {
+    return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1600`;
+  }
+  const driveOpenMatch = trimmed.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]+)/);
+  if (driveOpenMatch && driveOpenMatch[1] && !trimmed.includes('thumbnail?')) {
+    return `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w1600`;
+  }
+
+  // Ensure local paths start with / and spaces are encoded
+  if (trimmed.startsWith('assets/')) {
+    return '/' + trimmed.replace(/ /g, '%20');
+  }
+  if (trimmed.startsWith('/assets/')) {
+    return trimmed.replace(/ /g, '%20');
+  }
+
+  return trimmed;
+}
+
+function hydrateBlogRecords(data) {
+  const seedByKey = new Map();
+  initialBlogsData.forEach((seed) => {
+    if (seed.slug) seedByKey.set(seed.slug, seed);
+    if (seed.id) seedByKey.set(seed.id, seed);
+  });
+
+  return data.map((b, idx) => {
+    const seedMatch = seedByKey.get(b.slug) || seedByKey.get(b.id);
+    const legacyDuplicateImg = LEGACY_DUPLICATE_SEED_IMAGES[b.slug] || LEGACY_DUPLICATE_SEED_IMAGES[b.id];
+    const rawImage =
+      seedMatch && (!b.featuredImage || b.featuredImage === legacyDuplicateImg)
+        ? seedMatch.featuredImage
+        : b.featuredImage || '';
+
+    return {
+      ...b,
+      id: b.id || b.slug || `blog-${idx}-${Date.now()}`,
+      slug: b.slug || generateSlug(b.title || `post-${idx}`),
+      featuredImage: resolveBlogImageUrl(rawImage),
+      shortDescription: b.shortDescription || (seedMatch ? seedMatch.shortDescription : ''),
+      content: b.content || (seedMatch ? seedMatch.content : ''),
+      hidden: !!b.hidden,
+      createdAt: b.createdAt || new Date().toISOString(),
+      updatedAt: b.updatedAt || b.createdAt || new Date().toISOString()
+    };
+  });
+}
+
 // Initialize store
 function initializeStore() {
   cleanupLegacyStore();
@@ -62,34 +121,10 @@ function initializeStore() {
 
   try {
     const data = getSharedItem(STORAGE_KEY, null);
-    const seedByKey = new Map();
-    initialBlogsData.forEach((seed) => {
-      if (seed.slug) seedByKey.set(seed.slug, seed);
-      if (seed.id) seedByKey.set(seed.id, seed);
-    });
 
     // If existing store exists and has items, preserve it and hydrate any cookie-stripped fields
     if (data !== null && Array.isArray(data) && data.length > 0) {
-      return data.map((b, idx) => {
-        const seedMatch = seedByKey.get(b.slug) || seedByKey.get(b.id);
-        const legacyDuplicateImg = LEGACY_DUPLICATE_SEED_IMAGES[b.slug] || LEGACY_DUPLICATE_SEED_IMAGES[b.id];
-        const resolvedImage =
-          seedMatch && (!b.featuredImage || b.featuredImage === legacyDuplicateImg)
-            ? seedMatch.featuredImage
-            : b.featuredImage || '';
-
-        return {
-          ...b,
-          id: b.id || b.slug || `blog-${idx}-${Date.now()}`,
-          slug: b.slug || generateSlug(b.title || `post-${idx}`),
-          featuredImage: resolvedImage,
-          shortDescription: b.shortDescription || (seedMatch ? seedMatch.shortDescription : ''),
-          content: b.content || (seedMatch ? seedMatch.content : ''),
-          hidden: !!b.hidden,
-          createdAt: b.createdAt || new Date().toISOString(),
-          updatedAt: b.updatedAt || b.createdAt || new Date().toISOString()
-        };
-      });
+      return hydrateBlogRecords(data);
     }
 
     return seedDefaultBlogs();
@@ -297,7 +332,9 @@ export function subscribeToBlogs(callback) {
   if (typeof window === 'undefined') return () => {};
 
   const handleUpdate = (updatedList) => {
-    const list = Array.isArray(updatedList) ? updatedList : getBlogs({ includeHidden: true });
+    const list = Array.isArray(updatedList) && updatedList.length > 0
+      ? hydrateBlogRecords(updatedList)
+      : getBlogs({ includeHidden: true });
     const sorted = [...list].sort((a, b) => {
       const dateA = new Date(a.createdAt || 0).getTime();
       const dateB = new Date(b.createdAt || 0).getTime();

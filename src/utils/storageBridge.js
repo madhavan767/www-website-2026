@@ -20,8 +20,14 @@
 
 const SYNC_EVENT = 'wwi_storage_bridge_sync';
 const BROADCAST_NAME = 'wwi_storage_channel_v1';
-const MAX_COOKIE_PAYLOAD_BYTES = 7500;
-const COOKIE_CHUNK_SIZE = 2500; // 2500 chars * ~1.2 URL-encoded safe bytes = ~3000 bytes max (safe within 4096 byte cookie limit)
+const MAX_COOKIE_PAYLOAD_BYTES = 20000;
+const MAX_ENCODED_COOKIE_BYTES = 3200; // Safe margin well below browser 4096-byte cookie limit
+const KNOWN_STORE_KEYS = [
+  'wwi_blogs_store_v2',
+  'wwi_jobs_store_v2',
+  'wwi_waitlist_store_v2',
+  'wwi_job_applications_v2'
+];
 
 // Determine shared domain for cookies
 export function getCookieDomain() {
@@ -79,20 +85,23 @@ export function deleteRawCookie(name) {
 }
 
 /**
- * Write chunked cross-subdomain cookie for payloads up to 60KB.
+ * Write chunked cross-subdomain cookie safely within browser per-cookie 4KB limits.
  */
 export function writeChunkedCookie(baseKey, dataString) {
   if (typeof document === 'undefined') return;
 
   let payload = dataString;
   if (payload.length > MAX_COOKIE_PAYLOAD_BYTES) {
-    // If it's a JSON array, create a slim preview (without heavy content body) so cross-subdomain listing works flawlessly
+    // If it's a JSON array, create a slim preview (without heavy content body or inline data URIs) so cross-subdomain listing works flawlessly
     try {
       const parsed = JSON.parse(dataString);
       if (Array.isArray(parsed)) {
         const slim = parsed.map(item => {
           if (item && typeof item === 'object') {
             const { content, ...rest } = item;
+            if (typeof rest.featuredImage === 'string' && rest.featuredImage.startsWith('data:')) {
+              rest.featuredImage = '';
+            }
             return rest;
           }
           return item;
@@ -101,15 +110,15 @@ export function writeChunkedCookie(baseKey, dataString) {
         if (slimStr.length <= MAX_COOKIE_PAYLOAD_BYTES) {
           payload = slimStr;
         } else {
-          // If still exceeding cookie size, keep the most recent items with truncated descriptions so cookie stays fresh
-          const trimmed = slim.slice(0, 15).map(item => {
-            if (item && typeof item === 'object' && item.shortDescription && item.shortDescription.length > 120) {
-              return { ...item, shortDescription: item.shortDescription.slice(0, 120) + '...' };
+          // If still exceeding cookie size, keep the most recent items with compact descriptions so cookie stays fresh
+          const trimmed = slim.slice(0, 24).map(item => {
+            if (item && typeof item === 'object' && item.shortDescription && item.shortDescription.length > 140) {
+              return { ...item, shortDescription: item.shortDescription.slice(0, 140) + '...' };
             }
             return item;
           });
           const trimmedStr = JSON.stringify(trimmed);
-          payload = trimmedStr.length <= MAX_COOKIE_PAYLOAD_BYTES ? trimmedStr : JSON.stringify(trimmed.slice(0, 8));
+          payload = trimmedStr.length <= MAX_COOKIE_PAYLOAD_BYTES ? trimmedStr : JSON.stringify(trimmed.slice(0, 12));
         }
       } else {
         console.warn(`[StorageBridge] Payload for ${baseKey} (${dataString.length} bytes) exceeds cookie storage limit.`);
@@ -120,14 +129,25 @@ export function writeChunkedCookie(baseKey, dataString) {
     }
   }
 
-  const len = payload.length;
-  const totalChunks = Math.ceil(len / COOKIE_CHUNK_SIZE);
+  // Split into chunks whose encodeURIComponent size never exceeds MAX_ENCODED_COOKIE_BYTES
+  const chunks = [];
+  let cursor = 0;
+  while (cursor < payload.length) {
+    let end = Math.min(payload.length, cursor + 1400);
+    let slice = payload.slice(cursor, end);
+    while (slice.length > 1 && encodeURIComponent(slice).length > MAX_ENCODED_COOKIE_BYTES) {
+      end = cursor + Math.max(1, Math.floor(slice.length * 0.75));
+      slice = payload.slice(cursor, end);
+    }
+    chunks.push(slice);
+    cursor = end;
+  }
 
+  const totalChunks = chunks.length;
   setRawCookie(`${baseKey}_cnt`, String(totalChunks));
 
   for (let i = 0; i < totalChunks; i++) {
-    const chunk = payload.slice(i * COOKIE_CHUNK_SIZE, (i + 1) * COOKIE_CHUNK_SIZE);
-    setRawCookie(`${baseKey}_c${i}`, chunk);
+    setRawCookie(`${baseKey}_c${i}`, chunks[i]);
   }
 
   // Clean up any legacy unchunked single cookie
@@ -196,8 +216,21 @@ export function hydrateArrayContent(newerArr, olderArr) {
     if (item && typeof item === 'object') {
       const id = item.id || item.slug;
       const olderItem = id ? olderMap.get(id) : null;
-      if (!item.content && olderItem && olderItem.content) {
-        return { ...item, content: olderItem.content };
+      if (olderItem) {
+        const hydrated = { ...item };
+        if (!hydrated.content && olderItem.content) {
+          hydrated.content = olderItem.content;
+        }
+        if (!hydrated.featuredImage && olderItem.featuredImage) {
+          hydrated.featuredImage = olderItem.featuredImage;
+        }
+        if (
+          olderItem.shortDescription &&
+          (!hydrated.shortDescription || (hydrated.shortDescription.endsWith('...') && olderItem.shortDescription.length > hydrated.shortDescription.length))
+        ) {
+          hydrated.shortDescription = olderItem.shortDescription;
+        }
+        return hydrated;
       }
     }
     return item;
@@ -234,10 +267,10 @@ function ensureHubIframe() {
   const isLocal = currentHost === 'localhost' || currentHost === '127.0.0.1' || currentHost.endsWith('.localhost');
   const port = window.location.port ? `:${window.location.port}` : '';
 
-  let hubUrl = 'https://wwi.org.in/storage-hub.html';
+  let hubUrl = 'https://www.wwi.org.in/storage-hub.html';
   if (isLocal) {
     hubUrl = `http://localhost${port}/storage-hub.html`;
-  } else if (currentHost.endsWith('.vercel.app')) {
+  } else if (currentHost === 'wwi.org.in' || currentHost === 'www.wwi.org.in' || currentHost.endsWith('.vercel.app')) {
     hubUrl = `${window.location.origin}/storage-hub.html`;
   }
 
@@ -343,8 +376,11 @@ function ensureHubIframe() {
 export function getApiStoreUrl() {
   if (typeof window !== 'undefined' && window.location) {
     const host = window.location.hostname.toLowerCase();
-    if (host === 'wwi.org.in' || host.endsWith('.wwi.org.in')) {
-      return 'https://wwi.org.in/api/wwi-store';
+    if (host === 'wwi.org.in' || host === 'www.wwi.org.in') {
+      return `${window.location.origin}/api/wwi-store`;
+    }
+    if (host.endsWith('.wwi.org.in')) {
+      return 'https://www.wwi.org.in/api/wwi-store';
     }
     const origin = window.location.origin || (window.location.protocol && window.location.host ? `${window.location.protocol}//${window.location.host}` : '');
     if (origin && !origin.startsWith('null') && origin !== '//undefined') {
@@ -392,8 +428,11 @@ export async function syncFromServerStore() {
           try { pRemote = JSON.parse(serialized); } catch (e) {}
           try { pLocal = localVal ? JSON.parse(localVal) : null; } catch (e) {}
 
-          // Only update local if local is missing or remote timestamp is strictly newer
-          if (localVal === null || (remoteTs > 0 && remoteTs > localTs)) {
+          // Ignore un-timestamped empty arrays (such as initial liveStore.json) so seed data isn't wiped
+          const isUnstampedEmptyRemote = remoteTs === 0 && Array.isArray(pRemote) && pRemote.length === 0;
+
+          // Only update local if local is missing (and remote isn't an unstamped empty placeholder) or remote timestamp is strictly newer
+          if ((!isUnstampedEmptyRemote && localVal === null) || (remoteTs > 0 && remoteTs > localTs)) {
             let finalVal = serialized;
             if (Array.isArray(pRemote)) {
               const hydrated = hydrateArrayContent(pRemote, pLocal);
@@ -403,16 +442,41 @@ export async function syncFromServerStore() {
             if (remoteTs) localStorage.setItem(k + '_ts', String(remoteTs));
             localStorage.setItem(k + '_initialized', 'true');
             window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: { key: k, value: finalVal, ts: remoteTs } }));
-          } else if (localTs > remoteTs && localVal !== null) {
-            // Local is strictly newer! Push to server so server store is updated
+          } else if (localVal !== null && (localTs > remoteTs || (isUnstampedEmptyRemote && Array.isArray(pLocal) && pLocal.length > 0))) {
+            // Local is strictly newer or populated while server is empty! Push to server
+            const effectiveTs = localTs || Date.now();
             fetch(getApiStoreUrl(), {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                [k]: { value: localVal, ts: localTs },
-                [`${k}_ts`]: localTs
+                [k]: { value: localVal, ts: effectiveTs },
+                [`${k}_ts`]: effectiveTs
               })
             }).catch(() => {});
+          }
+        } catch (err) {}
+      }
+    });
+
+    // If server returned empty/missing for any known key that exists locally, push local snapshot to server
+    KNOWN_STORE_KEYS.forEach((k) => {
+      if (!(k in data)) {
+        try {
+          const localVal = localStorage.getItem(k);
+          if (localVal !== null) {
+            const pLocal = JSON.parse(localVal);
+            if (Array.isArray(pLocal) && pLocal.length > 0) {
+              const localTsStr = localStorage.getItem(k + '_ts');
+              const effectiveTs = (localTsStr ? parseInt(localTsStr, 10) : 0) || Date.now();
+              fetch(getApiStoreUrl(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  [k]: { value: localVal, ts: effectiveTs },
+                  [`${k}_ts`]: effectiveTs
+                })
+              }).catch(() => {});
+            }
           }
         } catch (err) {}
       }

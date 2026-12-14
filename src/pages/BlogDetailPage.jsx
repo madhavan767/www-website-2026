@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Clock, Link2, Check, Share2 } from 'lucide-react';
-import { getBlogBySlug, subscribeToBlogs } from '../services/blogService';
+import { getBlogBySlug, subscribeToBlogs, resolveBlogImageUrl } from '../services/blogService';
 import { FormattedContent } from '../components/common/FormattedContent';
 import { SubdomainLink } from '../components/common/SubdomainLink';
 import { BackButton } from '../components/common/BackButton';
@@ -54,6 +54,11 @@ export function BlogDetailPage() {
   const [post, setPost] = useState(() => getBlogBySlug(slug));
   const [isResolving, setIsResolving] = useState(() => !getBlogBySlug(slug));
   const [copied, setCopied] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [slug, post?.featuredImage]);
 
   useEffect(() => {
     const found = getBlogBySlug(slug);
@@ -159,157 +164,171 @@ export function BlogDetailPage() {
     }
   };
 
+  const resolvedImage = resolveBlogImageUrl(post.featuredImage);
+
   return (
-    <article className="pt-16 pb-16 sm:pb-20">
-      {/* Featured Cover Image */}
-      {post.featuredImage && (
-        <div className="w-full aspect-[16/9] sm:aspect-[21/9] max-h-[520px] overflow-hidden bg-secondary">
-          <img
-            src={post.featuredImage}
-            alt={post.title}
-            className="w-full h-full object-cover"
+    <article className="pt-24 sm:pt-28 pb-16 sm:pb-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        {/* Top Navigation & Category Bar (Above Cover Image) */}
+        <div className="mb-5 sm:mb-6 flex items-center justify-between gap-3 flex-wrap">
+          <BackButton
+            label="Back"
+            className="px-3.5 py-1.5 rounded-full border border-border bg-card hover:bg-secondary text-foreground text-xs sm:text-sm font-medium shadow-2xs"
           />
-        </div>
-      )}
 
-      <div className={`max-w-3xl mx-auto px-4 md:px-6 ${post.featuredImage ? 'mt-6 sm:mt-10' : 'mt-8 sm:mt-12'}`}>
-        <div className="mb-4">
-          <BackButton label="Back" />
+          {post.category && (
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary border border-border text-[11px] uppercase tracking-wider font-semibold text-foreground">
+              {post.category}
+            </span>
+          )}
         </div>
 
-        {post.category && (
-          <div className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
-            {post.category}
+        {/* Bounded Featured Cover Image */}
+        {resolvedImage && !imageError && (
+          <div className="mb-7 sm:mb-10 rounded-2xl sm:rounded-3xl overflow-hidden border border-border bg-secondary shadow-sm">
+            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[460px]">
+              <img
+                src={resolvedImage}
+                alt={post.title}
+                loading="eager"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={() => setImageError(true)}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
           </div>
         )}
 
-        <h1 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-          {post.title}
-        </h1>
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-[1.15]">
+            {post.title}
+          </h1>
 
-        {post.shortDescription && (
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {post.shortDescription}
-          </p>
-        )}
-
-        <div className="mt-5 py-3 border-y border-border/60 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-          {post.author && (
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-              <User className="w-3.5 h-3.5" /> {post.author}
-            </span>
+          {post.shortDescription && (
+            <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-muted-foreground leading-relaxed">
+              {post.shortDescription}
+            </p>
           )}
-          {formattedDate && (
+
+          <div className="mt-5 py-3 px-4 rounded-2xl bg-card border border-border/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+            {post.author && (
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                <User className="w-3.5 h-3.5" /> {post.author}
+              </span>
+            )}
+            {formattedDate && (
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5" /> {formattedDate}
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5" /> {formattedDate}
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5" /> {readTime} min read
-          </span>
-        </div>
-
-        {/* Rich Article Body with Clickable Links */}
-        <div className="mt-6 sm:mt-8">
-          <FormattedContent content={articleBody} />
-        </div>
-
-        {/* Social Share Bar with Authentic App Icons & Copy Link */}
-        <div className="mt-14 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <Share2 className="w-4 h-4 text-muted-foreground" />
-            <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
-              Share Article
+              <Clock className="w-3.5 h-3.5" /> {readTime} min read
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {/* Copy Link Button */}
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-semibold transition active:scale-95 ${
-                copied
-                  ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-secondary hover:bg-foreground hover:text-background border-border text-foreground'
-              }`}
-              title="Copy article link to clipboard"
-              aria-label="Copy article link"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>Link Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Link2 className="w-3.5 h-3.5" />
-                  <span>Copy Link</span>
-                </>
-              )}
-            </button>
+          {/* Rich Article Body with Clickable Links */}
+          <div className="mt-7 sm:mt-9">
+            <FormattedContent content={articleBody} />
+          </div>
 
-            {/* Native OS / Other Apps Share */}
-            {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
+          {/* Social Share Bar with Authentic App Icons & Copy Link */}
+          <div className="mt-12 sm:mt-14 p-5 sm:p-6 rounded-2xl bg-card border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <Share2 className="w-4 h-4 text-muted-foreground" />
+              <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
+                Share Article
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 flex-wrap">
+              {/* Copy Link Button */}
               <button
                 type="button"
-                onClick={handleNativeShare}
-                aria-label="Share via other apps"
-                title="Share via other apps"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-border bg-secondary hover:bg-foreground hover:text-background transition text-xs font-semibold text-foreground cursor-pointer"
+                onClick={handleCopyLink}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-semibold transition active:scale-95 ${
+                  copied
+                    ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                    : 'bg-secondary hover:bg-foreground hover:text-background border-border text-foreground'
+                }`}
+                title="Copy article link to clipboard"
+                aria-label="Copy article link"
               >
-                <Share2 className="w-3.5 h-3.5" />
-                <span>More Apps</span>
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>Link Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="w-3.5 h-3.5" />
+                    <span>Copy Link</span>
+                  </>
+                )}
               </button>
-            )}
 
-            {/* WhatsApp */}
-            <a
-              href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${post.title}\n${shareUrl}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Share on WhatsApp"
-              title="Share on WhatsApp"
-              className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-[#25D366] hover:text-white transition text-foreground"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-            </a>
+              {/* Native OS / Other Apps Share */}
+              {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
+                <button
+                  type="button"
+                  onClick={handleNativeShare}
+                  aria-label="Share via other apps"
+                  title="Share via other apps"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-border bg-secondary hover:bg-foreground hover:text-background transition text-xs font-semibold text-foreground cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>More Apps</span>
+                </button>
+              )}
 
-            {/* LinkedIn */}
-            <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Share on LinkedIn"
-              title="Share on LinkedIn"
-              className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-[#0A66C2] hover:text-white transition text-foreground"
-            >
-              <LinkedInIcon className="w-4 h-4" />
-            </a>
+              {/* WhatsApp */}
+              <a
+                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${post.title}\n${shareUrl}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on WhatsApp"
+                title="Share on WhatsApp"
+                className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-[#25D366] hover:text-white transition text-foreground"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+              </a>
 
-            {/* X (formerly Twitter) */}
-            <a
-              href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Share on X (Twitter)"
-              title="Share on X"
-              className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-black hover:text-white transition text-foreground"
-            >
-              <XIcon className="w-3.5 h-3.5" />
-            </a>
+              {/* LinkedIn */}
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on LinkedIn"
+                title="Share on LinkedIn"
+                className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-[#0A66C2] hover:text-white transition text-foreground"
+              >
+                <LinkedInIcon className="w-4 h-4" />
+              </a>
 
-            {/* Facebook */}
-            <a
-              href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Share on Facebook"
-              title="Share on Facebook"
-              className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-[#1877F2] hover:text-white transition text-foreground"
-            >
-              <FacebookIcon className="w-4 h-4" />
-            </a>
+              {/* X (formerly Twitter) */}
+              <a
+                href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on X (Twitter)"
+                title="Share on X"
+                className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-black hover:text-white transition text-foreground"
+              >
+                <XIcon className="w-3.5 h-3.5" />
+              </a>
+
+              {/* Facebook */}
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on Facebook"
+                title="Share on Facebook"
+                className="w-9 h-9 grid place-items-center rounded-full bg-secondary hover:bg-[#1877F2] hover:text-white transition text-foreground"
+              >
+                <FacebookIcon className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

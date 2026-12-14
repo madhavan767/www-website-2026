@@ -37,9 +37,9 @@ export function SocialSpherePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-28 pb-12 border-b border-border bg-background">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-8">
+      <section className="pt-24 sm:pt-28 pb-10 sm:pb-12 border-b border-border bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="mb-6 sm:mb-8">
             <BackButton label="Back" />
           </div>
 
@@ -47,7 +47,7 @@ export function SocialSpherePage() {
             <div className="inline-flex items-center text-xs uppercase tracking-[0.18em] text-muted-foreground border border-border rounded-full px-3 py-1 mb-4">
               by Work Wizards Innovations
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">The Social Sphere</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight">The Social Sphere</h1>
             <p className="mt-4 text-base md:text-lg font-medium text-foreground">
               AI-Powered Content Creation &amp; Social Media Management
             </p>
@@ -74,15 +74,17 @@ export function SocialSpherePage() {
 
       {/* Feature Ticker Bar */}
       <section className="border-b border-border bg-surface">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4">
-          {socialSphereFeatures.map((item) => {
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4">
+          {socialSphereFeatures.map((item, idx) => {
             const IconComp = iconMap[item.iconName] || Zap;
             return (
               <div
                 key={item.label}
-                className="flex items-center justify-center gap-2 py-5 text-sm border-r last:border-r-0 border-border"
+                className={`flex items-center justify-center gap-2 py-4 sm:py-5 px-2 text-xs sm:text-sm text-center border-border ${
+                  idx < 2 ? 'border-b md:border-b-0' : ''
+                } ${idx % 2 === 0 ? 'border-r' : 'md:border-r'} md:last:border-r-0`}
               >
-                <IconComp className="w-4 h-4 text-foreground" />
+                <IconComp className="w-4 h-4 text-foreground shrink-0" />
                 <span className="font-medium">{item.label}</span>
               </div>
             );
@@ -91,10 +93,10 @@ export function SocialSpherePage() {
       </section>
 
       {/* Plans Section */}
-      <section id="plans" className="px-6 py-20 scroll-mt-12">
+      <section id="plans" className="px-4 sm:px-6 py-12 sm:py-20 scroll-mt-14">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Choose Your Plan</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Choose Your Plan</h2>
             <p className="mt-3 text-muted-foreground">
               Flexible plans designed for every stage of your social media journey
             </p>
@@ -105,8 +107,8 @@ export function SocialSpherePage() {
             <div className="text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">
               Entry-Level Plan
             </div>
-            <div className="max-w-2xl mx-auto p-7 rounded-2xl bg-card border border-border">
-              <div className="flex items-start justify-between gap-4">
+            <div className="max-w-2xl mx-auto p-5 sm:p-7 rounded-2xl bg-card border border-border">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div>
                   <h3 className="font-semibold text-lg">Social Media Maintenance Plan</h3>
                   <p className="text-sm text-muted-foreground mt-1">
@@ -121,7 +123,7 @@ export function SocialSpherePage() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mt-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
                 {[
                   ["₹1,999/mo", "Up to 4 social media handles"],
                   ["₹2,499/mo", "5 or more handles"]
@@ -203,10 +205,10 @@ export function SocialSpherePage() {
       </section>
 
       {/* Enterprise Contact Section */}
-      <section id="enterprise" className="px-6 py-20 scroll-mt-12">
-        <div className="max-w-5xl mx-auto rounded-3xl bg-foreground text-background p-12 md:p-16 text-center">
+      <section id="enterprise" className="px-4 sm:px-6 py-12 sm:py-20 scroll-mt-14">
+        <div className="max-w-5xl mx-auto rounded-2xl sm:rounded-3xl bg-foreground text-background p-6 sm:p-12 md:p-16 text-center">
           <Reveal>
-            <h2 className="text-3xl md:text-4xl font-bold">WWI Enterprise / Contact</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">WWI Enterprise / Contact</h2>
             <p className="mt-3 text-background/70 max-w-xl mx-auto">
               For large businesses, agencies, and custom requirements — reach out to our team.
             </p>
@@ -221,9 +223,9 @@ export function SocialSpherePage() {
             <div className="mt-3 flex justify-center">
               <a
                 href={`mailto:${companyData.emails.socialSphere}`}
-                className="inline-flex items-center gap-2 bg-background/10 border border-background/20 rounded-full px-5 py-2.5 text-sm hover:bg-background/20 transition"
+                className="inline-flex items-center gap-2 bg-background/10 border border-background/20 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm hover:bg-background/20 transition break-all sm:break-normal max-w-full"
               >
-                <Mail className="w-4 h-4" /> {companyData.emails.socialSphere}
+                <Mail className="w-4 h-4 shrink-0" /> {companyData.emails.socialSphere}
               </a>
             </div>
             <p className="mt-10 text-sm text-background/60 italic">

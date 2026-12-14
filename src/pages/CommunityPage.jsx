@@ -54,15 +54,15 @@ export function CommunityPage() {
         description="Empowering the next generation of engineers, creators, and technology pioneers through collaborative hackathons, open-source initiatives, and industry mentorship."
       />
 
-      <div className="space-y-24 py-16 px-6 max-w-7xl mx-auto">
+      <div className="space-y-14 sm:space-y-24 py-10 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
         {/* Mission & Stats */}
         <section id="community-stats">
-          <Reveal className="text-center mb-12">
+          <Reveal className="text-center mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-secondary text-muted-foreground border border-border mb-3">
               <Users className="w-3.5 h-3.5 text-foreground" />
               Ecosystem At Scale
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
               A Thriving Community of Builders
             </h2>
             <p className="mt-2 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
@@ -70,17 +70,17 @@ export function CommunityPage() {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {stats.map((s, idx) => (
               <Reveal key={idx} delay={idx * 0.05}>
-                <div className="p-6 rounded-2xl bg-card border border-border text-center shadow-xs">
-                  <div className="text-3xl md:text-4xl font-extrabold text-foreground">
+                <div className="p-4 sm:p-6 rounded-2xl bg-card border border-border text-center shadow-xs h-full">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground">
                     {s.value}
                   </div>
-                  <div className="text-sm font-semibold text-foreground/90 mt-1">
+                  <div className="text-xs sm:text-sm font-semibold text-foreground/90 mt-1">
                     {s.label}
                   </div>
-                  <div className="text-xs text-muted-foreground mt-0.5">{s.desc}</div>
+                  <div className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">{s.desc}</div>
                 </div>
               </Reveal>
             ))}
@@ -104,7 +104,7 @@ export function CommunityPage() {
               const Icon = p.icon;
               return (
                 <Reveal key={idx} delay={idx * 0.08}>
-                  <div className="h-full p-8 rounded-2xl border border-border bg-card shadow-xs hover:shadow-md transition">
+                  <div className="h-full p-5 sm:p-8 rounded-2xl border border-border bg-card shadow-xs hover:shadow-md transition">
                     <div className="w-12 h-12 rounded-xl bg-secondary border border-border text-foreground grid place-items-center mb-5">
                       <Icon className="w-6 h-6" />
                     </div>
@@ -122,7 +122,7 @@ export function CommunityPage() {
         {/* Featured Collaboration Banner */}
         <section id="hackathon-spotlight">
           <Reveal>
-            <div className="rounded-3xl border border-border bg-surface p-8 md:p-12 shadow-xs">
+            <div className="rounded-2xl sm:rounded-3xl border border-border bg-surface p-5 sm:p-8 md:p-12 shadow-xs">
               <div className="max-w-3xl">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Flagship Milestone
@@ -155,7 +155,7 @@ export function CommunityPage() {
         {/* Get Involved / CTA */}
         <section id="join-community">
           <Reveal>
-            <div className="rounded-3xl border border-border bg-card p-8 md:p-14 text-center max-w-4xl mx-auto shadow-xs">
+            <div className="rounded-2xl sm:rounded-3xl border border-border bg-card p-6 sm:p-8 md:p-14 text-center max-w-4xl mx-auto shadow-xs">
               <div className="w-14 h-14 rounded-2xl bg-secondary border border-border text-foreground grid place-items-center mx-auto mb-5">
                 <Users className="w-7 h-7" />
               </div>

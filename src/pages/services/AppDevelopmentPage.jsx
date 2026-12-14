@@ -32,10 +32,10 @@ export function AppDevelopmentPage() {
       />
 
       {/* Multi-Platform Expertise */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Multi-Platform Expertise</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Multi-Platform Expertise</h2>
             <p className="mt-3 text-muted-foreground">
               Whether you need native performance or cross-platform efficiency, we've got you covered
             </p>
@@ -58,10 +58,10 @@ export function AppDevelopmentPage() {
       </section>
 
       {/* App Features We Excel At */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">App Features We Excel At</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">App Features We Excel At</h2>
           </Reveal>
 
           <div className="grid gap-5 sm:grid-cols-2">
@@ -86,16 +86,16 @@ export function AppDevelopmentPage() {
       </section>
 
       {/* Applications We Build */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-5xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Applications We Build</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Applications We Build</h2>
           </Reveal>
 
           <div className="space-y-4">
             {applicationsWeBuild.map(([title, desc, tags], idx) => (
               <Reveal key={title} delay={idx * 0.05}>
-                <div className="p-7 rounded-2xl bg-card border border-border">
+                <div className="p-5 sm:p-7 rounded-2xl bg-card border border-border">
                   <h3 className="font-semibold text-lg">{title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -116,10 +116,10 @@ export function AppDevelopmentPage() {
       </section>
 
       {/* Technologies & Tools */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal>
-            <h2 className="text-3xl md:text-4xl font-bold">Technologies &amp; Tools</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Technologies &amp; Tools</h2>
             <div className="mt-8 flex flex-wrap gap-2 justify-center">
               {appTools.map((tool) => (
                 <span

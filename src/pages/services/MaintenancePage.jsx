@@ -32,10 +32,10 @@ export function MaintenancePage() {
       />
 
       {/* Complete Tech Management */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Complete Tech Management</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Complete Tech Management</h2>
             <p className="mt-3 text-muted-foreground">
               From routine maintenance to critical support, we handle all your technical needs
             </p>
@@ -63,10 +63,10 @@ export function MaintenancePage() {
       </section>
 
       {/* Flexible Support Plans */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Flexible Support Plans</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Flexible Support Plans</h2>
             <p className="mt-3 text-muted-foreground">
               Choose the level of support that fits your needs with our pay-as-you-go model
             </p>
@@ -97,10 +97,10 @@ export function MaintenancePage() {
       </section>
 
       {/* What We Cover */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-5xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">What We Cover</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">What We Cover</h2>
           </Reveal>
 
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
@@ -119,18 +119,18 @@ export function MaintenancePage() {
       </section>
 
       {/* Pay-As-You-Go Section */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-4xl mx-auto">
           <Reveal>
-            <div className="p-10 rounded-2xl bg-background border border-border text-center">
+            <div className="p-5 sm:p-10 rounded-2xl bg-background border border-border text-center">
               <div className="w-12 h-12 grid place-items-center rounded-full bg-foreground text-background mx-auto">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="mt-5 text-2xl font-bold">Pay-As-You-Go Pricing</h3>
+              <h3 className="mt-5 text-xl sm:text-2xl font-bold">Pay-As-You-Go Pricing</h3>
               <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto">
                 No long-term contracts or hidden fees. Pay only for the support and maintenance you need, when you need it. Scale up or down based on your requirements without any commitment.
               </p>
-              <div className="mt-8 grid grid-cols-3 gap-3 max-w-xl mx-auto">
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto">
                 {[
                   ["No", "Long-term Contracts"],
                   ["24/7", "Monitoring Available"],

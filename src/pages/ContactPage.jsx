@@ -29,14 +29,14 @@ export function ContactPage() {
         description="Have a project in mind? Let's discuss how we can help bring your ideas to life."
       />
 
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-5xl mx-auto grid gap-6 md:gap-8 md:grid-cols-2 items-start">
           <Reveal>
             <ContactForm />
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="p-6 md:p-7 rounded-2xl bg-card border border-border">
+            <div className="p-5 sm:p-6 md:p-7 rounded-2xl bg-card border border-border">
               <h3 className="font-semibold text-lg">Connect With Us</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Follow us on social media to stay updated with our latest innovations and products.
@@ -48,12 +48,12 @@ export function ContactPage() {
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 hover:text-foreground transition"
+                      className="group flex items-center gap-3 hover:text-foreground transition min-w-0"
                     >
                       <span className="w-9 h-9 grid place-items-center rounded-lg bg-foreground text-background group-hover:opacity-90 transition shrink-0">
                         <Icon className="w-4 h-4" />
                       </span>
-                      <span className="font-medium">{label}</span>
+                      <span className="font-medium break-all sm:break-normal">{label}</span>
                     </a>
                   </li>
                 ))}

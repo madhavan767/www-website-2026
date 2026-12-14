@@ -47,7 +47,8 @@ import {
   deleteBlog, 
   toggleBlogVisibility, 
   generateSlug,
-  subscribeToBlogs 
+  subscribeToBlogs,
+  resolveBlogImageUrl
 } from '../../services/blogService';
 import {
   getJobs,
@@ -868,10 +869,10 @@ export function AdminDashboardPage() {
                 <div className="relative">
                   <ImageIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <input
-                    type="url"
+                    type="text"
                     value={blogImage}
                     onChange={(e) => setBlogImage(e.target.value)}
-                    placeholder="https://pub-r2.wwi.org.in/images/article-cover.jpg"
+                    placeholder="https://pub-r2.wwi.org.in/images/article-cover.jpg or /assets/images/..."
                     className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-foreground transition"
                   />
                 </div>
@@ -880,8 +881,9 @@ export function AdminDashboardPage() {
                   <div className="mt-3 p-3 rounded-2xl border border-border bg-secondary/30 flex flex-col sm:flex-row items-center gap-4">
                     <div className="w-40 aspect-video rounded-xl overflow-hidden bg-black/10 shrink-0 border border-border">
                       <img
-                        src={blogImage}
+                        src={resolveBlogImageUrl(blogImage)}
                         alt="Preview"
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                         onError={(e) => {
                           e.target.style.display = 'none';

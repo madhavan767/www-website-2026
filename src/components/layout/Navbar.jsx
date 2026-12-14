@@ -79,7 +79,7 @@ export function Navbar() {
         </SubdomainLink>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center md:gap-6 lg:gap-8">
           <SubdomainLink subdomain="main" to="/" className={navClass('main', '/')}>
             Home
           </SubdomainLink>
@@ -134,6 +134,10 @@ export function Navbar() {
             Events
           </SubdomainLink>
 
+          <SubdomainLink subdomain="blog" to="/" className={navClass('blog', '/')}>
+            Blogs
+          </SubdomainLink>
+
           <SubdomainLink subdomain="careers" to="/" className={navClass('careers', '/')}>
             Careers
           </SubdomainLink>
@@ -160,7 +164,7 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden border-t border-border overflow-hidden bg-background"
+            className="md:hidden border-t border-border overflow-y-auto max-h-[calc(100dvh-4rem)] bg-background"
           >
             <div className="px-4 py-4 flex flex-col gap-1">
               <SubdomainLink
@@ -203,6 +207,15 @@ export function Navbar() {
                 className="text-sm py-2.5 px-2 rounded-lg hover:bg-secondary/60 font-medium"
               >
                 Events
+              </SubdomainLink>
+
+              <SubdomainLink
+                subdomain="blog"
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm py-2.5 px-2 rounded-lg hover:bg-secondary/60 font-medium"
+              >
+                Blogs
               </SubdomainLink>
 
               <SubdomainLink

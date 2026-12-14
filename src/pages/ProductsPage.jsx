@@ -93,14 +93,14 @@ export function ProductsPage() {
       />
 
       {/* Viadocs Product Section (Dark Theme) */}
-      <section className="px-6 py-20 bg-foreground text-background">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-foreground text-background">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-10">
+          <Reveal className="text-center mb-8 sm:mb-10">
             <span className="inline-flex items-center gap-2 bg-emerald-500/15 text-emerald-300 text-xs px-3 py-1 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               Now Live
             </span>
-            <h2 className="mt-4 text-4xl md:text-5xl font-bold">Viadocs</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold">Viadocs</h2>
             <p className="mt-3 text-background/70">
               The all-in-one PDF platform with AI-powered document creation
             </p>
@@ -135,7 +135,7 @@ export function ProductsPage() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="p-10 rounded-2xl bg-background/5 border border-background/10">
+              <div className="p-5 sm:p-10 rounded-2xl bg-background/5 border border-background/10">
                 <div className="aspect-video rounded-xl bg-background/10 grid place-items-center">
                   <FileText className="w-16 h-16 text-background/40" />
                 </div>
@@ -150,13 +150,13 @@ export function ProductsPage() {
       </section>
 
       {/* KNOWRA Product Section */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-10">
+          <Reveal className="text-center mb-8 sm:mb-10">
             <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs px-3 py-1 rounded-full">
               <Clock className="w-3 h-3" /> Coming Soon
             </span>
-            <h2 className="mt-4 text-4xl md:text-5xl font-bold">KNOWRA</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold">KNOWRA</h2>
             <p className="mt-3 text-muted-foreground">
               A revolutionary student-centric platform designed to enhance learning and productivity
             </p>
@@ -184,20 +184,20 @@ export function ProductsPage() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="p-7 rounded-2xl bg-foreground text-background">
+              <div className="p-5 sm:p-7 rounded-2xl bg-foreground text-background">
                 <div className="text-center font-semibold">Launching In</div>
-                <div className="mt-5 grid grid-cols-4 gap-3 text-center">
+                <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3 text-center">
                   {[
                     ["Days", countdown.d],
                     ["Hours", countdown.h],
                     ["Minutes", countdown.m],
                     ["Seconds", countdown.s]
                   ].map(([label, val]) => (
-                    <div key={label} className="p-3 rounded-xl bg-background/10">
-                      <div className="text-2xl font-bold tabular-nums">
+                    <div key={label} className="p-2 sm:p-3 rounded-xl bg-background/10">
+                      <div className="text-xl sm:text-2xl font-bold tabular-nums">
                         {String(val).padStart(2, "0")}
                       </div>
-                      <div className="text-[10px] text-background/60 uppercase tracking-wider mt-1">
+                      <div className="text-[9px] sm:text-[10px] text-background/60 uppercase tracking-wider mt-1">
                         {label}
                       </div>
                     </div>
@@ -218,10 +218,10 @@ export function ProductsPage() {
       </section>
 
       {/* Product Philosophy */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-5xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Our Product Philosophy</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Our Product Philosophy</h2>
             <p className="mt-3 text-muted-foreground">
               We don't just build products—we create solutions that make a real difference.
             </p>
@@ -242,10 +242,10 @@ export function ProductsPage() {
       </section>
 
       {/* Stay Updated Banner */}
-      <section className="px-6 py-20">
-        <div className="max-w-3xl mx-auto rounded-3xl bg-foreground text-background p-12 text-center">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
+        <div className="max-w-3xl mx-auto rounded-2xl sm:rounded-3xl bg-foreground text-background p-6 sm:p-12 text-center">
           <Sparkle className="w-6 h-6 mx-auto text-background" />
-          <h2 className="mt-4 text-3xl md:text-4xl font-bold">Stay Updated on Our Products</h2>
+          <h2 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-bold">Stay Updated on Our Products</h2>
           <p className="mt-3 text-background/70">
             Be the first to know about new features, product launches, and exclusive updates
           </p>

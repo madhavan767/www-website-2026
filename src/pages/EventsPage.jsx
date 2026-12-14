@@ -139,13 +139,13 @@ export function EventsPage() {
         description="Fostering the next generation of engineers, creators, and builders through high-impact hackathons, cutting-edge competitions, and premier tech collaborations."
       />
 
-      <div className="space-y-24 py-16 px-6 max-w-7xl mx-auto">
+      <div className="space-y-14 sm:space-y-24 py-10 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
         {/* ======================================================== */}
         {/* 1. UPCOMING HACKATHON: COMING SOON BANNER */}
         {/* ======================================================== */}
         <section id="upcoming">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-zinc-900 bg-zinc-950 text-white p-8 md:p-12 shadow-xl">
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-900 bg-zinc-950 text-white p-5 sm:p-8 md:p-12 shadow-xl">
               {/* Subtle background glow */}
               <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -161,10 +161,10 @@ export function EventsPage() {
                 </div>
 
                 <div className="max-w-3xl">
-                  <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white">
+                  <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-white">
                     {upcomingEvent.title}
                   </h2>
-                  <p className="mt-4 text-base md:text-lg text-zinc-300 leading-relaxed">
+                  <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-zinc-300 leading-relaxed">
                     {upcomingEvent.description}
                   </p>
                 </div>
@@ -280,22 +280,22 @@ export function EventsPage() {
           </Reveal>
 
           {/* Event Official Banner */}
-          <Reveal className="mb-12">
-            <div className="relative rounded-3xl overflow-hidden border border-border bg-card shadow-lg group">
+          <Reveal className="mb-10 sm:mb-12">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-border bg-card shadow-lg group">
               <img
                 src={promptwarsEvent.banner}
                 alt="Promptwars X Work Wizards Innovations Official Banner"
-                className="w-full aspect-[16/9] object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+                className="w-full aspect-[4/3] sm:aspect-[16/9] object-cover transition-transform duration-500 group-hover:scale-[1.01]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6 md:p-10">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end p-4 sm:p-6 md:p-10">
                 <div className="text-white">
-                  <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                     First Milestone Event
                   </span>
-                  <div className="text-xl md:text-3xl font-extrabold mt-2">
+                  <div className="text-lg sm:text-xl md:text-3xl font-extrabold mt-2 leading-tight">
                     Promptwars X Work Wizards Innovations
                   </div>
-                  <div className="text-xs md:text-sm text-zinc-300 mt-1">
+                  <div className="text-[11px] sm:text-xs md:text-sm text-zinc-300 mt-1 line-clamp-2 sm:line-clamp-none">
                     Organized in collaboration with Hack2skill, Google for Developers &amp; KIET Group of Institutions
                   </div>
                 </div>
@@ -304,17 +304,17 @@ export function EventsPage() {
           </Reveal>
 
           {/* Stats Bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-12 sm:mb-16">
             {promptwarsEvent.stats.map((stat, idx) => (
               <Reveal key={idx} delay={idx * 0.05}>
-                <div className="p-6 rounded-2xl bg-card border border-border text-center shadow-xs">
-                  <div className="text-3xl md:text-4xl font-extrabold text-foreground">
+                <div className="p-4 sm:p-6 rounded-2xl bg-card border border-border text-center shadow-xs h-full">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground">
                     {stat.value}
                   </div>
-                  <div className="text-sm font-semibold text-foreground/90 mt-1">
+                  <div className="text-xs sm:text-sm font-semibold text-foreground/90 mt-1">
                     {stat.label}
                   </div>
-                  <div className="text-xs text-muted-foreground mt-0.5">{stat.desc}</div>
+                  <div className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">{stat.desc}</div>
                 </div>
               </Reveal>
             ))}
@@ -568,11 +568,11 @@ export function EventsPage() {
         {/* ======================================================== */}
         <section id="host-cta">
           <Reveal>
-            <div className="rounded-3xl border border-border bg-surface p-8 md:p-14 text-center max-w-4xl mx-auto shadow-xs">
+            <div className="rounded-2xl sm:rounded-3xl border border-border bg-surface p-6 sm:p-8 md:p-14 text-center max-w-4xl mx-auto shadow-xs">
               <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
                 Partner With Us
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-2 text-foreground">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-2 text-foreground">
                 Want to Host a Hackathon or Partner With WWI?
               </h2>
               <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -687,9 +687,9 @@ export function EventsPage() {
             <button
               onClick={() => setSelectedPhoto(null)}
               aria-label="Close photo preview"
-              className="absolute -top-12 right-0 text-white/80 hover:text-white transition p-1"
+              className="absolute top-2 right-2 sm:-top-12 sm:right-0 z-10 text-white/90 hover:text-white bg-black/60 sm:bg-transparent rounded-full transition p-1.5 sm:p-1"
             >
-              <X className="w-7 h-7" />
+              <X className="w-6 h-6 sm:w-7 sm:h-7" />
             </button>
             <img
               src={selectedPhoto.src}

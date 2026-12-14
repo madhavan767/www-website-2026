@@ -14,17 +14,17 @@ export function AboutPage() {
       />
 
       {/* Leadership Section */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-4xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Leadership & Vision</h2>
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Leadership & Vision</h2>
           </Reveal>
 
-          <div className="space-y-16">
+          <div className="space-y-10 sm:space-y-16">
             {leadershipData.map((leader, idx) => (
               <Reveal key={leader.name}>
                 <div
-                  className={`grid md:grid-cols-[260px_1fr] gap-8 items-start ${
+                  className={`grid md:grid-cols-[260px_1fr] gap-5 sm:gap-8 items-start ${
                     idx % 2 ? "md:[direction:rtl]" : ""
                   }`}
                 >
@@ -88,10 +88,10 @@ export function AboutPage() {
       </section>
 
       {/* Partners Section */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-4xl mx-auto">
           <Reveal className="text-center mb-3">
-            <h2 className="text-3xl md:text-4xl font-bold">Our Partners</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Our Partners</h2>
           </Reveal>
           <Reveal className="text-center mb-10">
             <p className="text-sm md:text-base text-muted-foreground">

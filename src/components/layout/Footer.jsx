@@ -122,7 +122,7 @@ export function Footer() {
             </li>
           </ul>
 
-          <div className="flex items-center gap-3 mt-4">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-4">
             <a
               href={companyData.socialLinks.linkedin}
               target="_blank"
@@ -179,7 +179,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-border">
-        <div className="max-w-7xl mx-auto px-6 py-5 text-xs text-muted-foreground flex flex-wrap justify-between gap-3 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-xs text-muted-foreground flex flex-wrap justify-between gap-3 items-center">
           <span>© {currentYear} Work Wizards Innovations Pvt Ltd. All rights reserved.</span>
           <span className="flex items-center gap-2">
             Innovating Web, Apps &amp; Beyond

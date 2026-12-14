@@ -289,7 +289,7 @@ export function HomePage() {
 
       {/* Transform Digital Presence CTA Banner */}
       <section className="px-4 sm:px-6 py-12 sm:py-20">
-        <div className="max-w-6xl mx-auto rounded-2xl sm:rounded-3xl bg-foreground text-background p-7 sm:p-12 md:p-16">
+        <div className="max-w-6xl mx-auto rounded-2xl sm:rounded-3xl bg-foreground text-background p-6 sm:p-12 md:p-16">
           <Reveal className="text-center">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
               Ready to Transform Your Digital Presence?
@@ -353,12 +353,12 @@ export function HomePage() {
                         href={href}
                         target={href.startsWith("http") ? "_blank" : undefined}
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-3 hover:text-foreground transition"
+                        className="group flex items-center gap-3 hover:text-foreground transition min-w-0"
                       >
                         <span className="w-9 h-9 grid place-items-center rounded-lg bg-foreground text-background group-hover:opacity-90 transition shrink-0">
                           <Icon className="w-4 h-4" />
                         </span>
-                        <span className="font-medium">{label}</span>
+                        <span className="font-medium break-all sm:break-normal">{label}</span>
                       </a>
                     </li>
                   ))}

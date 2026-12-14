@@ -45,7 +45,7 @@ export function SupportPage() {
         description="Direct engineering helplines, priority technical support, and guaranteed SLAs for all WWI digital platforms and services."
       />
 
-      <div className="space-y-20 py-16 px-6 max-w-7xl mx-auto">
+      <div className="space-y-14 sm:space-y-20 py-10 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
         {/* Support Channels Grid */}
         <section id="channels">
           <Reveal className="text-center mb-10">

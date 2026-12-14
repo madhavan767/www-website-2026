@@ -65,21 +65,21 @@ export function CareersPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-28 pb-12 border-b border-border bg-background">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-8">
+      <section className="pt-24 sm:pt-28 pb-10 sm:pb-12 border-b border-border bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="mb-6 sm:mb-8">
             <BackButton />
           </div>
 
-          <div className="grid gap-10 md:grid-cols-2 items-start">
+          <div className="grid gap-6 sm:gap-10 md:grid-cols-2 items-start">
             <Reveal>
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight">
                 Join the company<br />with the bold<br />
                 <span className="text-muted-foreground">new vision.</span>
               </h1>
               <a
                 href="#positions"
-                className="mt-8 inline-flex items-center gap-2 bg-foreground text-background rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
+                className="mt-6 sm:mt-8 inline-flex items-center gap-2 bg-foreground text-background rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
               >
                 Job openings <ArrowDown className="w-4 h-4" />
               </a>
@@ -108,13 +108,13 @@ export function CareersPage() {
       </section>
 
       {/* Values Section */}
-      <section className="px-6 py-20">
+      <section className="px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-5xl mx-auto">
-          <Reveal className="text-center mb-12">
+          <Reveal className="text-center mb-8 sm:mb-12">
             <span className="inline-flex text-xs uppercase tracking-[0.18em] text-muted-foreground border border-border rounded-full px-3 py-1">
               Careers
             </span>
-            <h2 className="mt-4 text-3xl md:text-5xl font-bold">
+            <h2 className="mt-4 text-2xl sm:text-3xl md:text-5xl font-bold">
               Grounded and ground-breaking.
             </h2>
             <p className="mt-3 text-muted-foreground">
@@ -139,16 +139,16 @@ export function CareersPage() {
       </section>
 
       {/* Why Work at WWI Perks */}
-      <section className="px-6 py-20 bg-surface">
+      <section className="px-4 sm:px-6 py-12 sm:py-20 bg-surface">
         <div className="max-w-5xl mx-auto">
-          <Reveal className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold">Why Work at WWI?</h2>
+          <Reveal className="text-center mb-8 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Why Work at WWI?</h2>
           </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {perks.map((perk, idx) => (
               <Reveal key={perk.label} delay={idx * 0.05}>
-                <div className="p-6 rounded-2xl bg-background border border-border text-center">
+                <div className="p-4 sm:p-6 rounded-2xl bg-background border border-border text-center h-full">
                   <div className="w-10 h-10 grid place-items-center rounded-lg bg-secondary mx-auto">
                     <perk.icon className="w-4 h-4 text-foreground" />
                   </div>
@@ -161,10 +161,10 @@ export function CareersPage() {
       </section>
 
       {/* Positions Section */}
-      <section id="positions" className="px-6 py-20 scroll-mt-12">
+      <section id="positions" className="px-4 sm:px-6 py-12 sm:py-20 scroll-mt-14">
         <div className="max-w-5xl mx-auto">
-          <Reveal className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold">Open Positions</h2>
+          <Reveal className="text-center mb-8 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">Open Positions</h2>
             <p className="mt-3 text-muted-foreground">
               Find your next role and start building the future with us
             </p>
@@ -196,8 +196,8 @@ export function CareersPage() {
               <div className="space-y-3">
                 {openPositions.map((job, idx) => (
                   <Reveal key={job.id} delay={idx * 0.04}>
-                    <div className="flex flex-wrap gap-4 items-center p-6 rounded-2xl bg-card border border-border hover:border-foreground/40 transition-colors">
-                      <div className="flex-1 min-w-[260px]">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 sm:items-center p-4 sm:p-6 rounded-2xl bg-card border border-border hover:border-foreground/40 transition-colors">
+                      <div className="flex-1 min-w-0">
                         <h3 className="font-semibold text-lg">{job.title}</h3>
                         {(job.tagline || job.shortDescription) && (
                           <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
@@ -256,7 +256,7 @@ export function CareersPage() {
 
               {/* General Application Banner */}
               <Reveal>
-                <div className="mt-10 rounded-3xl bg-foreground text-background p-10 text-center">
+                <div className="mt-10 rounded-2xl sm:rounded-3xl bg-foreground text-background p-6 sm:p-10 text-center">
                   <Sparkles className="w-5 h-5 mx-auto" />
                   <h3 className="mt-3 text-2xl font-bold">Don't see your role?</h3>
                   <p className="mt-2 text-sm text-background/70 max-w-xl mx-auto">
