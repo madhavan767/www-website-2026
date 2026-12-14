@@ -14,6 +14,7 @@ import {
 import { Reveal } from '../components/common/Reveal';
 import { BackButton } from '../components/common/BackButton';
 import { SubdomainLink } from '../components/common/SubdomainLink';
+import { JobShareActions } from '../components/careers/JobShareActions';
 import { getJobById, subscribeToJobs } from '../services/jobService';
 
 export function JobDetailPage() {
@@ -86,10 +87,11 @@ export function JobDetailPage() {
 
   return (
     <>
-      <section className="px-6 pt-28 pb-12 border-b border-border bg-background">
+      <section className="px-4 sm:px-6 pt-24 sm:pt-28 pb-10 sm:pb-12 border-b border-border bg-background">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-8">
+          <div className="mb-6 sm:mb-8 flex items-center justify-between gap-3 flex-wrap">
             <BackButton label="Back" />
+            <JobShareActions job={job} />
           </div>
 
           <Reveal>
@@ -97,10 +99,10 @@ export function JobDetailPage() {
               <div className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
                 <Sparkles className="w-3 h-3" /> Open Role
               </div>
-              <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight">
+              <h1 className="mt-4 text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight">
                 {job.title}
               </h1>
-              <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
                 {job.tagline || job.shortDescription || job.roleSummary || "Detailed job information for this role."}
               </p>
             </div>
@@ -108,7 +110,7 @@ export function JobDetailPage() {
         </div>
       </section>
 
-      <section className="px-6 py-12">
+      <section className="px-4 sm:px-6 py-10 sm:py-12">
         <div className="max-w-6xl mx-auto grid gap-6 lg:grid-cols-[1.3fr_0.9fr] items-start">
           {/* Main Info */}
           <div className="space-y-6">
@@ -181,6 +183,12 @@ export function JobDetailPage() {
               >
                 Apply Now <Send className="w-4 h-4" />
               </SubdomainLink>
+              <div className="mt-3 pt-3 border-t border-border">
+                <div className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground mb-2">
+                  Share Opportunity
+                </div>
+                <JobShareActions job={job} fullWidth />
+              </div>
             </div>
           </aside>
         </div>

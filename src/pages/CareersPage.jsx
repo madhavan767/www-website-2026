@@ -17,6 +17,7 @@ import {
 import { BackButton } from '../components/common/BackButton';
 import { Reveal } from '../components/common/Reveal';
 import { SubdomainLink } from '../components/common/SubdomainLink';
+import { JobShareActions } from '../components/careers/JobShareActions';
 import { getJobs, subscribeToJobs } from '../services/jobService';
 
 export function CareersPage() {
@@ -233,18 +234,19 @@ export function CareersPage() {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <JobShareActions job={job} />
                         <SubdomainLink
                           subdomain="careers"
                           to={`/${job.id}`}
-                          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary transition"
+                          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs sm:text-sm font-medium hover:bg-secondary transition"
                         >
                           View Details <FileText className="w-3.5 h-3.5" />
                         </SubdomainLink>
                         <SubdomainLink
                           subdomain="careers"
                           to={`/${job.id}/apply`}
-                          className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-sm font-medium hover:opacity-90 transition"
+                          className="inline-flex items-center gap-2 bg-foreground text-background rounded-full px-4 py-2 text-xs sm:text-sm font-medium hover:opacity-90 transition"
                         >
                           Apply Now <Send className="w-3.5 h-3.5" />
                         </SubdomainLink>
