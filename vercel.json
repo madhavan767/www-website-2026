@@ -4,150 +4,2076 @@
     {
       "source": "/404",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/404.html",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/admin",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/admin/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/dashboard",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/dashboard/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     }
   ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "web.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "web.wwi.org.in"
+        }
+      ],
       "destination": "/sitemaps/web.xml"
     },
     {
       "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "web.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "web.wwi.org.in"
+        }
+      ],
       "destination": "/robots/web.txt"
     },
     {
       "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "android.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "android.wwi.org.in"
+        }
+      ],
       "destination": "/sitemaps/android.xml"
     },
     {
       "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "android.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "android.wwi.org.in"
+        }
+      ],
       "destination": "/robots/android.txt"
     },
     {
       "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "maintenance.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "maintenance.wwi.org.in"
+        }
+      ],
       "destination": "/sitemaps/maintenance.xml"
     },
     {
       "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "maintenance.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "maintenance.wwi.org.in"
+        }
+      ],
       "destination": "/robots/maintenance.txt"
     },
     {
       "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "socialsphere.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "socialsphere.wwi.org.in"
+        }
+      ],
       "destination": "/sitemaps/socialsphere.xml"
     },
     {
       "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "socialsphere.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "socialsphere.wwi.org.in"
+        }
+      ],
       "destination": "/robots/socialsphere.txt"
     },
     {
       "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "careers.wwi.org.in" }],
-      "destination": "/sitemaps/careers.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "careers.wwi.org.in" }],
-      "destination": "/robots/careers.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "contact.wwi.org.in" }],
-      "destination": "/sitemaps/contact.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "contact.wwi.org.in" }],
-      "destination": "/robots/contact.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "support.wwi.org.in" }],
-      "destination": "/sitemaps/support.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "support.wwi.org.in" }],
-      "destination": "/robots/support.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "events.wwi.org.in" }],
-      "destination": "/sitemaps/events.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "events.wwi.org.in" }],
-      "destination": "/robots/events.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "community.wwi.org.in" }],
-      "destination": "/sitemaps/community.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "community.wwi.org.in" }],
-      "destination": "/robots/community.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "blog.wwi.org.in" }],
-      "destination": "/sitemaps/blog.xml"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "blog.wwi.org.in" }],
-      "destination": "/robots/blog.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "aboutus.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "aboutus.wwi.org.in"
+        }
+      ],
       "destination": "/sitemaps/aboutus.xml"
     },
     {
       "source": "/robots.txt",
-      "has": [{ "type": "host", "value": "aboutus.wwi.org.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "aboutus.wwi.org.in"
+        }
+      ],
       "destination": "/robots/aboutus.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "events.wwi.org.in"
+        }
+      ],
+      "destination": "/sitemaps/events.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "events.wwi.org.in"
+        }
+      ],
+      "destination": "/robots/events.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "community.wwi.org.in"
+        }
+      ],
+      "destination": "/sitemaps/community.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "community.wwi.org.in"
+        }
+      ],
+      "destination": "/robots/community.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "support.wwi.org.in"
+        }
+      ],
+      "destination": "/sitemaps/support.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "support.wwi.org.in"
+        }
+      ],
+      "destination": "/robots/support.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "contact.wwi.org.in"
+        }
+      ],
+      "destination": "/sitemaps/contact.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "contact.wwi.org.in"
+        }
+      ],
+      "destination": "/robots/contact.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/sitemaps/careers.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/robots/careers.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/sitemaps/blog.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/robots/blog.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemaps/sitemap-unified.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/robots/main.txt"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "web.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/web/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "android.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/android/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "maintenance.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/maintenance/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "socialsphere.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/socialsphere/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "aboutus.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/aboutus/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "events.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/events/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "community.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/community/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "support.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/support/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "contact.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/contact/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/careers/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/index.html"
+    },
+    {
+      "source": "/apply",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/careers/apply/index.html"
+    },
+    {
+      "source": "/full-stack-web-developer",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/careers/full-stack-web-developer/index.html"
+    },
+    {
+      "source": "/full-stack-web-developer/apply",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/careers/full-stack-web-developer/apply/index.html"
+    },
+    {
+      "source": "/mobile-app-developer",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/careers/mobile-app-developer/index.html"
+    },
+    {
+      "source": "/mobile-app-developer/apply",
+      "has": [
+        {
+          "type": "host",
+          "value": "careers.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/careers/mobile-app-developer/apply/index.html"
+    },
+    {
+      "source": "/the-difference-between-frontend-backend-and-full-stack-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-difference-between-frontend-backend-and-full-stack-development/index.html"
+    },
+    {
+      "source": "/what-is-devsecops-build-security-into-the-delivery-pipeline",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-is-devsecops-build-security-into-the-delivery-pipeline/index.html"
+    },
+    {
+      "source": "/how-to-evaluate-an-online-course-before-spending-money",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-evaluate-an-online-course-before-spending-money/index.html"
+    },
+    {
+      "source": "/a-practical-30-day-plan-to-strengthen-your-full-stack-foundations",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/a-practical-30-day-plan-to-strengthen-your-full-stack-foundations/index.html"
+    },
+    {
+      "source": "/how-to-turn-internship-work-into-strong-resume-evidence",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-turn-internship-work-into-strong-resume-evidence/index.html"
+    },
+    {
+      "source": "/ai-ethics-for-developers-bias-consent-and-transparency",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-ethics-for-developers-bias-consent-and-transparency/index.html"
+    },
+    {
+      "source": "/open-source-contributions-a-beginner-s-first-pull-request",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/open-source-contributions-a-beginner-s-first-pull-request/index.html"
+    },
+    {
+      "source": "/how-to-write-better-technical-documentation",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-write-better-technical-documentation/index.html"
+    },
+    {
+      "source": "/what-is-observability-logs-metrics-and-traces-explained",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-is-observability-logs-metrics-and-traces-explained/index.html"
+    },
+    {
+      "source": "/a-beginner-s-guide-to-system-design-interviews",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/a-beginner-s-guide-to-system-design-interviews/index.html"
+    },
+    {
+      "source": "/how-to-secure-api-keys-and-environment-variables",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-secure-api-keys-and-environment-variables/index.html"
+    },
+    {
+      "source": "/what-is-a-cdn-and-why-does-your-website-need-one",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-is-a-cdn-and-why-does-your-website-need-one/index.html"
+    },
+    {
+      "source": "/cloudflare-r2-and-object-storage-what-developers-should-know",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/cloudflare-r2-and-object-storage-what-developers-should-know/index.html"
+    },
+    {
+      "source": "/how-to-learn-a-new-technology-without-getting-lost-in-tutorials",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-learn-a-new-technology-without-getting-lost-in-tutorials/index.html"
+    },
+    {
+      "source": "/privacy-by-design-protect-user-data-in-your-first-app",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/privacy-by-design-protect-user-data-in-your-first-app/index.html"
+    },
+    {
+      "source": "/wwi-tech-startup-ap-web-app-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/wwi-tech-startup-ap-web-app-development/index.html"
+    },
+    {
+      "source": "/how-to-estimate-the-cost-of-an-ai-powered-student-project",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-estimate-the-cost-of-an-ai-powered-student-project/index.html"
+    },
+    {
+      "source": "/from-hackathon-prototype-to-a-maintainable-product",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/from-hackathon-prototype-to-a-maintainable-product/index.html"
+    },
+    {
+      "source": "/promptwars-x-wwi-flagship-ai-hackathon",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/promptwars-x-wwi-flagship-ai-hackathon/index.html"
+    },
+    {
+      "source": "/full-stack-web-development-modern-scale",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/full-stack-web-development-modern-scale/index.html"
+    },
+    {
+      "source": "/how-to-choose-a-final-year-project-that-solves-a-real-problem",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-choose-a-final-year-project-that-solves-a-real-problem/index.html"
+    },
+    {
+      "source": "/web-accessibility-small-changes-that-help-more-users",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/web-accessibility-small-changes-that-help-more-users/index.html"
+    },
+    {
+      "source": "/native-cross-platform-app-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/native-cross-platform-app-development/index.html"
+    },
+    {
+      "source": "/ui-ux-basics-for-developers-make-interfaces-easier-to-use",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ui-ux-basics-for-developers-make-interfaces-easier-to-use/index.html"
+    },
+    {
+      "source": "/how-to-debug-a-bug-systematically",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-debug-a-bug-systematically/index.html"
+    },
+    {
+      "source": "/unit-testing-for-beginners-make-small-changes-safer",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/unit-testing-for-beginners-make-small-changes-safer/index.html"
+    },
+    {
+      "source": "/the-basics-of-ci-cd-from-commit-to-deployment",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-basics-of-ci-cd-from-commit-to-deployment/index.html"
+    },
+    {
+      "source": "/how-to-write-a-strong-readme-for-your-github-project",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-write-a-strong-readme-for-your-github-project/index.html"
+    },
+    {
+      "source": "/build-a-portfolio-that-shows-evidence-not-just-certificates",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/build-a-portfolio-that-shows-evidence-not-just-certificates/index.html"
+    },
+    {
+      "source": "/how-to-prepare-for-your-first-technical-interview",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-prepare-for-your-first-technical-interview/index.html"
+    },
+    {
+      "source": "/data-structures-and-algorithms-a-realistic-study-plan",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/data-structures-and-algorithms-a-realistic-study-plan/index.html"
+    },
+    {
+      "source": "/how-to-use-ai-coding-tools-without-losing-core-programming-skills",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-use-ai-coding-tools-without-losing-core-programming-skills/index.html"
+    },
+    {
+      "source": "/what-is-fine-tuning-and-when-should-you-avoid-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-is-fine-tuning-and-when-should-you-avoid-it/index.html"
+    },
+    {
+      "source": "/llm-hallucinations-how-developers-can-reduce-incorrect-answers",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/llm-hallucinations-how-developers-can-reduce-incorrect-answers/index.html"
+    },
+    {
+      "source": "/how-to-build-a-simple-ai-chatbot-without-overengineering",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-build-a-simple-ai-chatbot-without-overengineering/index.html"
+    },
+    {
+      "source": "/prompt-engineering-how-to-give-ai-tools-better-instructions",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/prompt-engineering-how-to-give-ai-tools-better-instructions/index.html"
+    },
+    {
+      "source": "/embeddings-and-vector-databases-explained-for-beginners",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/embeddings-and-vector-databases-explained-for-beginners/index.html"
+    },
+    {
+      "source": "/what-is-retrieval-augmented-generation-rag",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-is-retrieval-augmented-generation-rag/index.html"
+    },
+    {
+      "source": "/how-authentication-works-sessions-tokens-and-oauth",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-authentication-works-sessions-tokens-and-oauth/index.html"
+    },
+    {
+      "source": "/owasp-top-10-a-beginner-s-guide-to-web-application-risks",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/owasp-top-10-a-beginner-s-guide-to-web-application-risks/index.html"
+    },
+    {
+      "source": "/cybersecurity-basics-every-software-fresher-should-know",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/cybersecurity-basics-every-software-fresher-should-know/index.html"
+    },
+    {
+      "source": "/cloud-computing-basics-iaas-paas-and-saas",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/cloud-computing-basics-iaas-paas-and-saas/index.html"
+    },
+    {
+      "source": "/docker-for-beginners-containers-without-the-confusion",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/docker-for-beginners-containers-without-the-confusion/index.html"
+    },
+    {
+      "source": "/how-to-deploy-a-student-project-on-the-cloud",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-deploy-a-student-project-on-the-cloud/index.html"
+    },
+    {
+      "source": "/next-js-app-router-what-beginners-should-understand",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/next-js-app-router-what-beginners-should-understand/index.html"
+    },
+    {
+      "source": "/fastapi-build-your-first-python-backend",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/fastapi-build-your-first-python-backend/index.html"
+    },
+    {
+      "source": "/rest-apis-explained-with-a-student-project-example",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/rest-apis-explained-with-a-student-project-example/index.html"
+    },
+    {
+      "source": "/mongodb-for-beginners-documents-collections-and-indexes",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/mongodb-for-beginners-documents-collections-and-indexes/index.html"
+    },
+    {
+      "source": "/sql-basics-how-to-think-in-tables-and-queries",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/sql-basics-how-to-think-in-tables-and-queries/index.html"
+    },
+    {
+      "source": "/git-and-github-a-practical-workflow-for-your-first-team-project",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/git-and-github-a-practical-workflow-for-your-first-team-project/index.html"
+    },
+    {
+      "source": "/typescript-why-types-make-javascript-projects-easier-to-maintain",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/typescript-why-types-make-javascript-projects-easier-to-maintain/index.html"
+    },
+    {
+      "source": "/react-for-freshers-components-props-state-and-hooks",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/react-for-freshers-components-props-state-and-hooks/index.html"
+    },
+    {
+      "source": "/javascript-fundamentals-every-web-developer-needs",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/javascript-fundamentals-every-web-developer-needs/index.html"
+    },
+    {
+      "source": "/python-for-beginners-the-concepts-to-learn-before-frameworks",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/python-for-beginners-the-concepts-to-learn-before-frameworks/index.html"
+    },
+    {
+      "source": "/a-fresher-s-roadmap-to-becoming-an-ai-ready-software-developer",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/a-fresher-s-roadmap-to-becoming-an-ai-ready-software-developer/index.html"
+    },
+    {
+      "source": "/ai-safety-is-an-engineering-process-not-a-marketing-claim",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-safety-is-an-engineering-process-not-a-marketing-claim/index.html"
+    },
+    {
+      "source": "/why-ai-should-not-make-unreviewed-decisions-about-people",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-ai-should-not-make-unreviewed-decisions-about-people/index.html"
+    },
+    {
+      "source": "/how-to-report-a-suspected-ai-scam-or-deepfake",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-report-a-suspected-ai-scam-or-deepfake/index.html"
+    },
+    {
+      "source": "/a-practical-postmortem-template-for-ai-product-failures",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/a-practical-postmortem-template-for-ai-product-failures/index.html"
+    },
+    {
+      "source": "/ai-regulation-and-compliance-why-startups-should-prepare-early",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-regulation-and-compliance-why-startups-should-prepare-early/index.html"
+    },
+    {
+      "source": "/the-difference-between-an-ai-mistake-and-an-ai-incident",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-difference-between-an-ai-mistake-and-an-ai-incident/index.html"
+    },
+    {
+      "source": "/why-training-data-quality-can-become-a-company-wide-risk",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-training-data-quality-can-become-a-company-wide-risk/index.html"
+    },
+    {
+      "source": "/ai-outages-and-service-reliability-what-users-should-expect",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-outages-and-service-reliability-what-users-should-expect/index.html"
+    },
+    {
+      "source": "/when-synthetic-content-impersonates-a-real-person",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/when-synthetic-content-impersonates-a-real-person/index.html"
+    },
+    {
+      "source": "/model-jailbreaks-what-they-reveal-about-safety-boundaries",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/model-jailbreaks-what-they-reveal-about-safety-boundaries/index.html"
+    },
+    {
+      "source": "/ai-powered-phishing-how-attackers-scale-social-engineering",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-powered-phishing-how-attackers-scale-social-engineering/index.html"
+    },
+    {
+      "source": "/why-ai-companies-need-clear-incident-disclosure-practices",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-ai-companies-need-clear-incident-disclosure-practices/index.html"
+    },
+    {
+      "source": "/the-hidden-risk-of-unverified-ai-generated-code",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-hidden-risk-of-unverified-ai-generated-code/index.html"
+    },
+    {
+      "source": "/ai-safety-evaluations-what-should-be-tested-before-launch",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-safety-evaluations-what-should-be-tested-before-launch/index.html"
+    },
+    {
+      "source": "/autonomous-vehicle-incidents-why-safety-cases-matter",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/autonomous-vehicle-incidents-why-safety-cases-matter/index.html"
+    },
+    {
+      "source": "/facial-recognition-errors-and-the-importance-of-human-review",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/facial-recognition-errors-and-the-importance-of-human-review/index.html"
+    },
+    {
+      "source": "/ai-in-customer-support-how-incorrect-policies-become-a-business-risk",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-in-customer-support-how-incorrect-policies-become-a-business-risk/index.html"
+    },
+    {
+      "source": "/when-a-model-update-breaks-a-product-the-need-for-regression-tests",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/when-a-model-update-breaks-a-product-the-need-for-regression-tests/index.html"
+    },
+    {
+      "source": "/the-risk-of-ai-companions-designing-for-vulnerable-users",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-risk-of-ai-companions-designing-for-vulnerable-users/index.html"
+    },
+    {
+      "source": "/why-ai-benchmark-claims-need-independent-verification",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-ai-benchmark-claims-need-independent-verification/index.html"
+    },
+    {
+      "source": "/copyright-disputes-in-generative-ai-what-developers-should-know",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/copyright-disputes-in-generative-ai-what-developers-should-know/index.html"
+    },
+    {
+      "source": "/ai-data-breach-lessons-minimise-what-you-send-to-external-tools",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-data-breach-lessons-minimise-what-you-send-to-external-tools/index.html"
+    },
+    {
+      "source": "/when-ai-systems-fail-in-high-stakes-settings",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/when-ai-systems-fail-in-high-stakes-settings/index.html"
+    },
+    {
+      "source": "/ai-agent-overreach-why-permissions-must-be-limited",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-agent-overreach-why-permissions-must-be-limited/index.html"
+    },
+    {
+      "source": "/prompt-injection-when-instructions-hidden-in-data-mislead-ai-systems",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/prompt-injection-when-instructions-hidden-in-data-mislead-ai-systems/index.html"
+    },
+    {
+      "source": "/ai-generated-images-and-misinformation-why-provenance-matters",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-generated-images-and-misinformation-why-provenance-matters/index.html"
+    },
+    {
+      "source": "/deepfake-scams-how-synthetic-voices-can-be-used-in-fraud",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/deepfake-scams-how-synthetic-voices-can-be-used-in-fraud/index.html"
+    },
+    {
+      "source": "/the-cost-of-publishing-ai-written-articles-without-proper-review",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-cost-of-publishing-ai-written-articles-without-proper-review/index.html"
+    },
+    {
+      "source": "/when-ai-hiring-tools-discriminate-lessons-from-the-itutorgroup-case",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/when-ai-hiring-tools-discriminate-lessons-from-the-itutorgroup-case/index.html"
+    },
+    {
+      "source": "/the-air-canada-chatbot-ruling-who-is-responsible-for-ai-advice",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-air-canada-chatbot-ruling-who-is-responsible-for-ai-advice/index.html"
+    },
+    {
+      "source": "/samsung-s-chatgpt-data-leak-scare-why-employees-need-ai-policies",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/samsung-s-chatgpt-data-leak-scare-why-employees-need-ai-policies/index.html"
+    },
+    {
+      "source": "/the-microsoft-tay-incident-a-timeless-lesson-in-online-abuse",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-microsoft-tay-incident-a-timeless-lesson-in-online-abuse/index.html"
+    },
+    {
+      "source": "/when-a-chatbot-gives-a-confident-but-incorrect-answer-the-hallucination-problem",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/when-a-chatbot-gives-a-confident-but-incorrect-answer-the-hallucination-problem/index.html"
+    },
+    {
+      "source": "/why-ai-product-teams-need-red-team-testing",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-ai-product-teams-need-red-team-testing/index.html"
+    },
+    {
+      "source": "/how-to-compare-ai-models-for-a-real-product",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-compare-ai-models-for-a-real-product/index.html"
+    },
+    {
+      "source": "/the-future-of-ai-in-india-opportunities-for-builders",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-future-of-ai-in-india-opportunities-for-builders/index.html"
+    },
+    {
+      "source": "/what-the-ai-index-tells-us-about-the-pace-of-progress",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-the-ai-index-tells-us-about-the-pace-of-progress/index.html"
+    },
+    {
+      "source": "/why-human-in-the-loop-design-still-matters",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-human-in-the-loop-design-still-matters/index.html"
+    },
+    {
+      "source": "/ai-in-cybersecurity-detection-defence-and-new-attack-surfaces",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-in-cybersecurity-detection-defence-and-new-attack-surfaces/index.html"
+    },
+    {
+      "source": "/the-economics-of-ai-subscriptions-free-tiers-apis-and-enterprise-plans",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-economics-of-ai-subscriptions-free-tiers-apis-and-enterprise-plans/index.html"
+    },
+    {
+      "source": "/why-transparency-reports-matter-for-ai-platforms",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-transparency-reports-matter-for-ai-platforms/index.html"
+    },
+    {
+      "source": "/ai-and-copyright-why-training-data-and-outputs-are-contested",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-and-copyright-why-training-data-and-outputs-are-contested/index.html"
+    },
+    {
+      "source": "/how-ai-companies-turn-research-papers-into-commercial-products",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-ai-companies-turn-research-papers-into-commercial-products/index.html"
+    },
+    {
+      "source": "/what-happens-when-an-ai-startup-runs-out-of-runway",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-happens-when-an-ai-startup-runs-out-of-runway/index.html"
+    },
+    {
+      "source": "/responsible-ai-for-student-projects-a-practical-checklist",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/responsible-ai-for-student-projects-a-practical-checklist/index.html"
+    },
+    {
+      "source": "/ai-hardware-beyond-gpus-cpus-npus-and-specialized-accelerators",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-hardware-beyond-gpus-cpus-npus-and-specialized-accelerators/index.html"
+    },
+    {
+      "source": "/the-difference-between-a-foundation-model-and-an-ai-product",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-difference-between-a-foundation-model-and-an-ai-product/index.html"
+    },
+    {
+      "source": "/why-smaller-ai-teams-can-build-useful-products",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-smaller-ai-teams-can-build-useful-products/index.html"
+    },
+    {
+      "source": "/ai-search-engines-how-answers-citations-and-sources-should-work",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-search-engines-how-answers-citations-and-sources-should-work/index.html"
+    },
+    {
+      "source": "/the-role-of-retrieval-augmented-generation-in-enterprise-ai",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-role-of-retrieval-augmented-generation-in-enterprise-ai/index.html"
+    },
+    {
+      "source": "/why-evaluation-is-the-missing-layer-in-many-ai-products",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-evaluation-is-the-missing-layer-in-many-ai-products/index.html"
+    },
+    {
+      "source": "/ai-partnerships-and-acqui-hires-what-they-mean-for-the-ecosystem",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-partnerships-and-acqui-hires-what-they-mean-for-the-ecosystem/index.html"
+    },
+    {
+      "source": "/how-to-read-an-ai-company-announcement-without-the-hype",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-to-read-an-ai-company-announcement-without-the-hype/index.html"
+    },
+    {
+      "source": "/why-ai-governance-is-becoming-a-product-requirement",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-ai-governance-is-becoming-a-product-requirement/index.html"
+    },
+    {
+      "source": "/ai-native-software-engineering-what-the-2026-trend-means",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-native-software-engineering-what-the-2026-trend-means/index.html"
+    },
+    {
+      "source": "/the-ai-talent-market-skills-that-early-career-developers-should-build",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-ai-talent-market-skills-that-early-career-developers-should-build/index.html"
+    },
+    {
+      "source": "/why-data-centres-have-become-a-critical-part-of-the-ai-story",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-data-centres-have-become-a-critical-part-of-the-ai-story/index.html"
+    },
+    {
+      "source": "/how-robotics-companies-are-combining-ai-with-the-physical-world",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-robotics-companies-are-combining-ai-with-the-physical-world/index.html"
+    },
+    {
+      "source": "/ai-in-education-personal-tutors-feedback-and-the-limits-of-automation",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-in-education-personal-tutors-feedback-and-the-limits-of-automation/index.html"
+    },
+    {
+      "source": "/ai-in-healthcare-promise-validation-and-human-oversight",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/ai-in-healthcare-promise-validation-and-human-oversight/index.html"
+    },
+    {
+      "source": "/the-business-of-ai-why-inference-costs-matter",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-business-of-ai-why-inference-costs-matter/index.html"
+    },
+    {
+      "source": "/how-ai-model-benchmarks-work-and-where-they-can-mislead",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-ai-model-benchmarks-work-and-where-they-can-mislead/index.html"
+    },
+    {
+      "source": "/why-open-source-ai-is-important-for-student-developers",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-open-source-ai-is-important-for-student-developers/index.html"
+    },
+    {
+      "source": "/what-multimodal-ai-means-for-the-next-generation-of-apps",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-multimodal-ai-means-for-the-next-generation-of-apps/index.html"
+    },
+    {
+      "source": "/from-chatbots-to-ai-agents-the-next-software-interface",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/from-chatbots-to-ai-agents-the-next-software-interface/index.html"
+    },
+    {
+      "source": "/why-ai-companies-are-investing-in-smaller-specialized-models",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-ai-companies-are-investing-in-smaller-specialized-models/index.html"
+    },
+    {
+      "source": "/what-ai-startups-can-learn-from-the-cloud-infrastructure-race",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/what-ai-startups-can-learn-from-the-cloud-infrastructure-race/index.html"
+    },
+    {
+      "source": "/the-rise-of-ai-coding-assistants-from-autocomplete-to-agents",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/the-rise-of-ai-coding-assistants-from-autocomplete-to-agents/index.html"
+    },
+    {
+      "source": "/how-deepseek-changed-the-conversation-about-efficient-ai-models",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-deepseek-changed-the-conversation-about-efficient-ai-models/index.html"
+    },
+    {
+      "source": "/microsoft-copilot-bringing-ai-into-everyday-software",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/microsoft-copilot-bringing-ai-into-everyday-software/index.html"
+    },
+    {
+      "source": "/meta-s-open-model-strategy-what-developers-should-understand",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/meta-s-open-model-strategy-what-developers-should-understand/index.html"
+    },
+    {
+      "source": "/why-nvidia-matters-to-the-modern-ai-economy",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/why-nvidia-matters-to-the-modern-ai-economy/index.html"
+    },
+    {
+      "source": "/anthropic-and-the-case-for-safety-centred-ai-development",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/anthropic-and-the-case-for-safety-centred-ai-development/index.html"
+    },
+    {
+      "source": "/google-deepmind-from-research-breakthroughs-to-everyday-ai-products",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/google-deepmind-from-research-breakthroughs-to-everyday-ai-products/index.html"
+    },
+    {
+      "source": "/how-openai-s-model-ecosystem-is-changing-the-way-people-work",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/subdomains/blog/how-openai-s-model-ecosystem-is-changing-the-way-people-work/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/index.html"
+    },
+    {
+      "source": "/products",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/products/index.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/terms/index.html"
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/about/index.html"
+    },
+    {
+      "source": "/events",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/events/index.html"
+    },
+    {
+      "source": "/blogs",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/blogs/index.html"
+    },
+    {
+      "source": "/careers",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/careers/index.html"
+    },
+    {
+      "source": "/careers/apply",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/careers/apply/index.html"
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/contact/index.html"
+    },
+    {
+      "source": "/support",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/support/index.html"
+    },
+    {
+      "source": "/community",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/community/index.html"
+    },
+    {
+      "source": "/services/web",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/web/index.html"
+    },
+    {
+      "source": "/services/app",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/app/index.html"
+    },
+    {
+      "source": "/services/maintenance",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/maintenance/index.html"
+    },
+    {
+      "source": "/services/social-sphere",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/social-sphere/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/index.html"
+    },
+    {
+      "source": "/products",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/products/index.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/terms/index.html"
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/about/index.html"
+    },
+    {
+      "source": "/events",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/events/index.html"
+    },
+    {
+      "source": "/blogs",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/blogs/index.html"
+    },
+    {
+      "source": "/careers",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/careers/index.html"
+    },
+    {
+      "source": "/careers/apply",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/careers/apply/index.html"
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/contact/index.html"
+    },
+    {
+      "source": "/support",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/support/index.html"
+    },
+    {
+      "source": "/community",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/community/index.html"
+    },
+    {
+      "source": "/services/web",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/web/index.html"
+    },
+    {
+      "source": "/services/app",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/app/index.html"
+    },
+    {
+      "source": "/services/maintenance",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/maintenance/index.html"
+    },
+    {
+      "source": "/services/social-sphere",
+      "has": [
+        {
+          "type": "host",
+          "value": "wwi.org.in"
+        }
+      ],
+      "destination": "/__prerender/main/services/social-sphere/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "destination": "/__prerender/main/index.html"
     },
     {
       "source": "/api/(.*)",
@@ -155,7 +2081,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/__spa.html"
     }
   ]
 }

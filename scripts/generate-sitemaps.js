@@ -204,34 +204,10 @@ Disallow: /vks/dashboard/
 }
 
 // 2. Main Domain Canonical Sitemap (sitemaps/sitemap-main.xml and public/sitemap-main.xml)
-// Note: Uses https://www.wwi.org.in because Vercel 308-redirects apex wwi.org.in to www.wwi.org.in
+// Note: Only lists pages whose canonical host is https://www.wwi.org.in (subdomains are listed in their own sitemaps & unified sitemap.xml to prevent duplicate content).
 const mainUrls = [
   { path: '/', priority: '1.0', changefreq: 'daily' },
-  { path: '/about', priority: '0.9', changefreq: 'monthly' },
-  { path: '/events', priority: '0.9', changefreq: 'weekly' },
   { path: '/products', priority: '0.9', changefreq: 'monthly' },
-  { path: '/services/web', priority: '0.9', changefreq: 'monthly' },
-  { path: '/services/app', priority: '0.9', changefreq: 'monthly' },
-  { path: '/services/maintenance', priority: '0.8', changefreq: 'monthly' },
-  { path: '/services/social-sphere', priority: '0.8', changefreq: 'monthly' },
-  { path: '/careers', priority: '0.9', changefreq: 'weekly' },
-  { path: '/careers/apply', priority: '0.8', changefreq: 'weekly' },
-  ...visibleJobs.map(j => ({
-    path: `/careers/${j.id}`,
-    priority: '0.7',
-    changefreq: 'weekly',
-    lastmod: (j.updatedAt || j.createdAt || currentDate).split('T')[0]
-  })),
-  { path: '/contact', priority: '0.8', changefreq: 'monthly' },
-  { path: '/support', priority: '0.9', changefreq: 'weekly' },
-  { path: '/community', priority: '0.9', changefreq: 'weekly' },
-  { path: '/blogs', priority: '0.9', changefreq: 'weekly' },
-  ...visibleBlogs.map(b => ({
-    path: `/blogs/${b.slug || b.id}`,
-    priority: '0.8',
-    changefreq: 'weekly',
-    lastmod: (b.updatedAt || b.createdAt || currentDate).split('T')[0]
-  })),
   { path: '/privacy', priority: '0.4', changefreq: 'yearly' },
   { path: '/terms', priority: '0.4', changefreq: 'yearly' }
 ];

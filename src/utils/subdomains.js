@@ -108,13 +108,22 @@ export const SUBDOMAINS = {
   }
 };
 
+let ssrSubdomainOverride = null;
+
+/**
+ * Sets the active subdomain during build-time SSR prerendering.
+ */
+export function setSsrSubdomain(subdomainKey) {
+  ssrSubdomainOverride = subdomainKey || null;
+}
+
 /**
  * Determines the active subdomain based on window.location.hostname
  * or development query parameter / test overrides.
  */
 export function getCurrentSubdomain() {
   if (typeof window === 'undefined') {
-    return 'main';
+    return ssrSubdomainOverride || 'main';
   }
 
   const hostname = window.location.hostname.toLowerCase();

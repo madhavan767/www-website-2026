@@ -73,10 +73,16 @@ for (const sub of expectedSubdomains) {
   );
   assert(!!robotsRewrite, `Vercel has host rewrite for ${host} -> /robots.txt`);
   assert(robotsRewrite?.destination === `/robots/${sub}.txt`, `Robots destination is /robots/${sub}.txt`);
+
+  const rootRewrite = vercelConfig.rewrites.find(
+    r => r.source === '/' && r.has && r.has.some(h => h.type === 'host' && h.value === host)
+  );
+  assert(!!rootRewrite, `Vercel has host rewrite for ${host} -> /`);
+  assert(rootRewrite?.destination === `/__prerender/subdomains/${sub}/index.html`, `Root destination is /__prerender/subdomains/${sub}/index.html`);
 }
 
 const fallbackRewrite = vercelConfig.rewrites[vercelConfig.rewrites.length - 1];
-assert(fallbackRewrite.source === '/(.*)' && fallbackRewrite.destination === '/index.html', 'SPA fallback rewrite /(.*) -> /index.html is active');
+assert(fallbackRewrite.source === '/(.*)' && fallbackRewrite.destination === '/__spa.html', 'SPA fallback rewrite /(.*) -> /__spa.html is active');
 
 // TEST SUITE 3: Sitemap XML Validation
 console.log('\n--- Test Suite 3: Sitemap XML Files & Host Canonical URLs ---');
@@ -144,6 +150,36 @@ const mockApplication = {
 const submissionResult = await submitJobApplication(mockApplication);
 assert(submissionResult.success === true, 'submitJobApplication returns success: true');
 assert(typeof submissionResult.message === 'string', 'submitJobApplication returns confirmation message');
+
+// TEST SUITE 6: SSR Prerendered HTML & Raster SEO Assets
+console.log('\n--- Test Suite 6: SSR Prerendered HTML & Raster SEO Assets ---');
+assert(fs.existsSync(path.resolve(publicDir, 'assets/logo.png')), 'public/assets/logo.png exists for Organization schema');
+assert(fs.existsSync(path.resolve(publicDir, 'assets/og-image.png')), 'public/assets/og-image.png exists for Open Graph & Twitter');
+
+const distDir = path.resolve(rootDir, 'dist');
+const prerenderDir = path.resolve(distDir, '__prerender');
+assert(!fs.existsSync(path.resolve(distDir, 'index.html')), 'dist/index.html removed so Vercel host rewrites are not shadowed');
+assert(fs.existsSync(path.resolve(distDir, '__spa.html')), 'dist/__spa.html fallback exists');
+assert(fs.existsSync(path.resolve(distDir, 'sitemaps/sitemap-unified.xml')), 'dist/sitemaps/sitemap-unified.xml exists');
+assert(fs.existsSync(path.resolve(distDir, 'robots/main.txt')), 'dist/robots/main.txt exists');
+
+const mainHomeHtml = fs.readFileSync(path.resolve(prerenderDir, 'main/index.html'), 'utf-8');
+assert(mainHomeHtml.includes('<link rel="canonical" href="https://www.wwi.org.in/"'), 'Main homepage has self-canonical');
+assert(mainHomeHtml.includes('SiteNavigationElement'), 'Main homepage includes SiteNavigationElement sitelinks schema');
+assert(mainHomeHtml.includes('<h1'), 'Main homepage has SSR-rendered <h1>');
+
+const productsHtml = fs.readFileSync(path.resolve(prerenderDir, 'main/products/index.html'), 'utf-8');
+assert(productsHtml.includes('<link rel="canonical" href="https://www.wwi.org.in/products"'), 'Products page has canonical https://www.wwi.org.in/products');
+assert(!productsHtml.includes('SiteNavigationElement'), 'Subpages do not leak homepage SiteNavigationElement schema');
+
+for (const sub of expectedSubdomains) {
+  const subHtmlPath = path.resolve(prerenderDir, `subdomains/${sub}/index.html`);
+  assert(fs.existsSync(subHtmlPath), `Prerendered HTML exists for ${sub}`);
+  const subHtml = fs.readFileSync(subHtmlPath, 'utf-8');
+  assert(subHtml.includes(`<link rel="canonical" href="https://${sub}.wwi.org.in/"`), `${sub} HTML has exact canonical https://${sub}.wwi.org.in/`);
+  assert(subHtml.includes('<h1'), `${sub} HTML has SSR-rendered <h1>`);
+  assert(!subHtml.includes('SiteNavigationElement'), `${sub} HTML does not leak homepage SiteNavigationElement schema`);
+}
 
 console.log('\n========================================================');
 console.log(`🏁 TEST EXECUTION COMPLETE: ${passedTests}/${totalTests} TESTS PASSED`);
