@@ -83,13 +83,22 @@ console.log('\n--- Test Suite 3: Sitemap XML Files & Host Canonical URLs ---');
 const publicDir = path.resolve(rootDir, 'public');
 const sitemapsDir = path.resolve(publicDir, 'sitemaps');
 
+// Test unified master sitemap.xml
+const unifiedSitemapContent = fs.readFileSync(path.resolve(publicDir, 'sitemap.xml'), 'utf-8');
+assert(unifiedSitemapContent.includes('<urlset'), 'sitemap.xml is a unified <urlset> root');
+assert(unifiedSitemapContent.includes('https://www.wwi.org.in/'), 'sitemap.xml includes primary domain root URL');
+assert(unifiedSitemapContent.includes('https://www.wwi.org.in/products'), 'sitemap.xml includes primary domain /products URL');
+assert(!unifiedSitemapContent.includes('/admin'), 'sitemap.xml excludes /admin routes');
+assert(!unifiedSitemapContent.includes('/404'), 'sitemap.xml excludes /404 routes');
+
 // Test sitemap index
-const sitemapIndexContent = fs.readFileSync(path.resolve(publicDir, 'sitemap.xml'), 'utf-8');
-assert(sitemapIndexContent.includes('<sitemapindex'), 'sitemap.xml is a valid sitemapindex root');
-assert(sitemapIndexContent.includes('sitemap-main.xml'), 'sitemap.xml indexes main domain sitemap');
+const sitemapIndexContent = fs.readFileSync(path.resolve(publicDir, 'sitemap-index.xml'), 'utf-8');
+assert(sitemapIndexContent.includes('<sitemapindex'), 'sitemap-index.xml is a valid sitemapindex root');
+assert(sitemapIndexContent.includes('sitemap-main.xml'), 'sitemap-index.xml indexes main domain sitemap');
 
 for (const sub of expectedSubdomains) {
-  assert(sitemapIndexContent.includes(`${sub}.xml`), `sitemap.xml indexes ${sub} sitemap`);
+  assert(unifiedSitemapContent.includes(`https://${sub}.wwi.org.in/`), `sitemap.xml includes subdomain URL https://${sub}.wwi.org.in/`);
+  assert(sitemapIndexContent.includes(`${sub}.xml`), `sitemap-index.xml indexes ${sub} sitemap`);
 
   const subXmlPath = path.resolve(sitemapsDir, `${sub}.xml`);
   assert(fs.existsSync(subXmlPath), `${sub}.xml exists in public/sitemaps/`);
@@ -100,6 +109,13 @@ for (const sub of expectedSubdomains) {
   assert(!subXmlContent.includes('https://wwi.org.in/careers') || sub === 'careers', 'No cross-host URL contamination in subdomain sitemap');
 }
 
+// Test 404.html & vercel.json noindex headers
+const static404Path = path.resolve(publicDir, '404.html');
+assert(fs.existsSync(static404Path), 'public/404.html exists');
+const static404Content = fs.readFileSync(static404Path, 'utf-8');
+assert(static404Content.includes('noindex, nofollow'), 'public/404.html has noindex, nofollow meta tag');
+assert(Array.isArray(vercelConfig.headers) && vercelConfig.headers.some(h => h.source === '/404'), 'vercel.json configures X-Robots-Tag header for /404');
+
 // TEST SUITE 4: Robots.txt Validation
 console.log('\n--- Test Suite 4: Robots.txt Configuration ---');
 const robotsDir = path.resolve(publicDir, 'robots');
@@ -109,7 +125,7 @@ for (const sub of expectedSubdomains) {
   assert(fs.existsSync(robotsPath), `Robots file exists for ${sub}: robots/${sub}.txt`);
 
   const content = fs.readFileSync(robotsPath, 'utf-8');
-  assert(content.includes('sitemap') && content.includes(`${sub}.xml`), `${sub}.txt points to its own sitemap`);
+  assert(content.includes('Sitemap:') && content.includes(`https://${sub}.wwi.org.in/sitemap.xml`), `${sub}.txt points to its own subdomain sitemap`);
   assert(content.includes('Disallow: /admin/'), `${sub}.txt disallows /admin/`);
 }
 

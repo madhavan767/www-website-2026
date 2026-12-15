@@ -15,6 +15,7 @@ import { Reveal } from '../components/common/Reveal';
 import { BackButton } from '../components/common/BackButton';
 import { SubdomainLink } from '../components/common/SubdomainLink';
 import { JobShareActions } from '../components/careers/JobShareActions';
+import { NotFoundPage } from './NotFoundPage';
 import { getJobById, subscribeToJobs } from '../services/jobService';
 
 export function JobDetailPage() {
@@ -57,21 +58,13 @@ export function JobDetailPage() {
 
   if (!job) {
     return (
-      <div className="min-h-[60vh] grid place-items-center px-6 text-center">
-        <div>
-          <h1 className="text-2xl font-bold">Role Not Found</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            The job opening you are looking for is no longer active.
-          </p>
-          <SubdomainLink
-            subdomain="careers"
-            to="/"
-            className="mt-6 inline-flex items-center gap-2 bg-foreground text-background rounded-full px-5 py-2 text-sm"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Careers
-          </SubdomainLink>
-        </div>
-      </div>
+      <NotFoundPage
+        title="Role Not Found"
+        description="The job opening you are looking for is no longer active or does not exist."
+        backSubdomain="careers"
+        backTo="/"
+        backLabel="Back to Careers"
+      />
     );
   }
 

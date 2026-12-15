@@ -5,6 +5,7 @@ import { getBlogBySlug, subscribeToBlogs, resolveBlogImageUrl } from '../service
 import { FormattedContent } from '../components/common/FormattedContent';
 import { SubdomainLink } from '../components/common/SubdomainLink';
 import { BackButton } from '../components/common/BackButton';
+import { NotFoundPage } from './NotFoundPage';
 import { getSubdomainUrl } from '../utils/subdomains';
 
 function calculateReadingTime(text) {
@@ -97,21 +98,13 @@ export function BlogDetailPage() {
 
   if (!post) {
     return (
-      <div className="min-h-[60vh] grid place-items-center px-6 text-center">
-        <div className="max-w-md mx-auto p-8 rounded-2xl border border-border bg-card">
-          <h1 className="text-2xl font-bold text-foreground">Article Not Found</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            The article you are looking for does not exist, has been moved, or is currently unpublished.
-          </p>
-          <SubdomainLink
-            subdomain="blog"
-            to={allPostsUrl}
-            className="mt-6 inline-flex items-center gap-2 bg-foreground text-background rounded-full px-5 py-2.5 text-sm font-semibold hover:opacity-90 transition"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Tech Blog
-          </SubdomainLink>
-        </div>
-      </div>
+      <NotFoundPage
+        title="Article Not Found"
+        description="The article you are looking for does not exist, has been moved, or is currently unpublished."
+        backSubdomain="blog"
+        backTo="/"
+        backLabel="Back to Tech Blog"
+      />
     );
   }
 

@@ -17,7 +17,13 @@ import {
   Instagram,
   Facebook,
   Phone,
-  Mail
+  Mail,
+  BookOpen,
+  Users,
+  Headphones,
+  Briefcase,
+  Building2,
+  ArrowUpRight
 } from 'lucide-react';
 import { Reveal } from '../components/common/Reveal';
 import { ContactForm } from '../components/common/ContactForm';
@@ -44,6 +50,105 @@ export function HomePage() {
     { icon: Facebook, label: "Facebook", href: companyData.socialLinks.facebook },
     { icon: Phone, label: "+91 96181 31779", href: "tel:+919618131779" },
     { icon: Mail, label: companyData.emails.official, href: `mailto:${companyData.emails.official}` }
+  ];
+
+  const domainDirectory = [
+    {
+      icon: Globe,
+      title: "Web Development",
+      domain: "web.wwi.org.in",
+      desc: "Custom React, Next.js & scalable full-stack web engineering.",
+      subdomain: "web",
+      to: "/"
+    },
+    {
+      icon: Smartphone,
+      title: "App Development",
+      domain: "android.wwi.org.in",
+      desc: "Native Android, Kotlin, Flutter & cross-platform mobile apps.",
+      subdomain: "android",
+      to: "/"
+    },
+    {
+      icon: Sparkles,
+      title: "Events & Hackathons",
+      domain: "events.wwi.org.in",
+      desc: "Promptwars X WWI & flagship national developer hackathons.",
+      subdomain: "events",
+      to: "/"
+    },
+    {
+      icon: BookOpen,
+      title: "Tech Blog",
+      domain: "blog.wwi.org.in",
+      desc: "Engineering insights, AI guides & software architecture deep-dives.",
+      subdomain: "blog",
+      to: "/"
+    },
+    {
+      icon: Package,
+      title: "Our Products",
+      domain: "www.wwi.org.in/products",
+      desc: "Homegrown AI platforms including Viadocs and KNOWRA.",
+      subdomain: "main",
+      to: "/products"
+    },
+    {
+      icon: Building2,
+      title: "About Us",
+      domain: "aboutus.wwi.org.in",
+      desc: "Our story, mission, executive leadership & partner ecosystem.",
+      subdomain: "aboutus",
+      to: "/"
+    },
+    {
+      icon: Briefcase,
+      title: "Careers",
+      domain: "careers.wwi.org.in",
+      desc: "Open engineering roles, remote positions & student internships.",
+      subdomain: "careers",
+      to: "/"
+    },
+    {
+      icon: Users,
+      title: "Developer Community",
+      domain: "community.wwi.org.in",
+      desc: "1,500+ builders, student innovators & engineering mentors.",
+      subdomain: "community",
+      to: "/"
+    },
+    {
+      icon: Wrench,
+      title: "Maintenance & SLAs",
+      domain: "maintenance.wwi.org.in",
+      desc: "24/7 uptime monitoring, security patching & managed tech support.",
+      subdomain: "maintenance",
+      to: "/"
+    },
+    {
+      icon: Sparkles,
+      title: "The SocialSphere",
+      domain: "socialsphere.wwi.org.in",
+      desc: "AI-powered social media management, branding & digital growth.",
+      subdomain: "socialsphere",
+      to: "/"
+    },
+    {
+      icon: Headphones,
+      title: "Customer Support",
+      domain: "support.wwi.org.in",
+      desc: "24/7 intelligent helpdesk & direct engineer support portal.",
+      subdomain: "support",
+      to: "/"
+    },
+    {
+      icon: Mail,
+      title: "Contact Us",
+      domain: "contact.wwi.org.in",
+      desc: "Start a web, mobile, AI, or enterprise partnership conversation.",
+      subdomain: "contact",
+      to: "/"
+    }
   ];
 
   return (
@@ -325,6 +430,53 @@ export function HomePage() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* WWI Domains & Ecosystem Directory */}
+      <section aria-label="WWI Domains Directory" className="px-4 sm:px-6 py-12 sm:py-20 border-t border-border bg-surface">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight">
+              Explore WWI Portals
+            </h2>
+            <p className="mt-2 sm:mt-3 text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
+              Dedicated subdomains and specialized platforms across the Work Wizards Innovations ecosystem
+            </p>
+          </Reveal>
+
+          <div className="grid gap-3.5 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {domainDirectory.map((item, idx) => {
+              const IconComp = item.icon;
+              return (
+                <Reveal key={item.title} delay={idx * 0.03}>
+                  <SubdomainLink
+                    subdomain={item.subdomain}
+                    to={item.to}
+                    className="group flex items-start gap-3.5 h-full p-4 sm:p-5 rounded-2xl bg-background border border-border hover:border-foreground/40 transition-all"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-secondary border border-border grid place-items-center shrink-0">
+                      <IconComp className="w-4 h-4 text-foreground" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-semibold text-sm sm:text-base text-foreground truncate">
+                          {item.title}
+                        </h3>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
+                      </div>
+                      <div className="text-[11px] font-mono text-muted-foreground mt-0.5 truncate">
+                        {item.domain}
+                      </div>
+                      <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </SubdomainLink>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 

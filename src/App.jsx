@@ -55,6 +55,7 @@ export function App() {
       <ToastProvider>
         <div className="min-h-screen flex flex-col bg-background text-foreground">
           <ScrollToTop />
+          <SeoHead />
           <Navbar />
           <main className="flex-1">
             <Routes>
@@ -79,8 +80,10 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<WebServicesPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/services/web" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<WebServicesPage />} />
+            <Route path="/services/web-services" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="web" backLabel="Back to Web Services" />} />
           </Routes>
         );
 
@@ -88,8 +91,10 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<AppDevelopmentPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/services/app" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<AppDevelopmentPage />} />
+            <Route path="/services/app-development" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="android" backLabel="Back to App Development" />} />
           </Routes>
         );
 
@@ -97,8 +102,10 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<MaintenancePage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/services/maintenance" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<MaintenancePage />} />
+            <Route path="/services/maintenance-support" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="maintenance" backLabel="Back to Maintenance" />} />
           </Routes>
         );
 
@@ -106,8 +113,9 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<SocialSpherePage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/services/social-sphere" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<SocialSpherePage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="socialsphere" backLabel="Back to SocialSphere" />} />
           </Routes>
         );
 
@@ -115,6 +123,7 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<CareersPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/apply" element={<CareerApplyPage />} />
             <Route path="/:jobId" element={<JobDetailPage />} />
             <Route path="/:jobId/apply" element={<CareerApplyPage />} />
@@ -124,7 +133,7 @@ export function App() {
             <Route path="/careers/apply" element={<Navigate to="/apply" replace />} />
             <Route path="/careers/:jobId" element={<JobDetailPage />} />
             <Route path="/careers/:jobId/apply" element={<CareerApplyPage />} />
-            <Route path="*" element={<NotFoundPage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="careers" backLabel="Back to Careers" />} />
           </Routes>
         );
 
@@ -132,8 +141,9 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<ContactPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/contact" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="contact" backLabel="Back to Contact" />} />
           </Routes>
         );
 
@@ -141,8 +151,9 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<SupportPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/support" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<SupportPage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="support" backLabel="Back to Support" />} />
           </Routes>
         );
 
@@ -150,8 +161,9 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<EventsPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/events" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<EventsPage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="events" backLabel="Back to Events" />} />
           </Routes>
         );
 
@@ -159,8 +171,9 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<CommunityPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/community" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<CommunityPage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="community" backLabel="Back to Community" />} />
           </Routes>
         );
 
@@ -168,12 +181,13 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<BlogsPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/:slug" element={<BlogDetailPage />} />
 
             {/* Aliases for legacy path compatibility */}
             <Route path="/blogs" element={<Navigate to="/" replace />} />
             <Route path="/blogs/:slug" element={<BlogDetailPage />} />
-            <Route path="*" element={<NotFoundPage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="blog" backLabel="Back to Tech Blog" />} />
           </Routes>
         );
 
@@ -181,9 +195,10 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<AboutPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/about" element={<Navigate to="/" replace />} />
             <Route path="/aboutus" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<AboutPage />} />
+            <Route path="*" element={<NotFoundPage backSubdomain="aboutus" backLabel="Back to About Us" />} />
           </Routes>
         );
 
@@ -200,6 +215,7 @@ export function App() {
         return (
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/aboutus" element={<Navigate to="/about" replace />} />
             <Route path="/events" element={<EventsPage />} />
@@ -244,6 +260,7 @@ export function App() {
             <Route path="/admin/login" element={<AdminDashboardPage />} />
 
             {/* Splat 404 Route */}
+            <Route path="/404" element={<NotFoundPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         );

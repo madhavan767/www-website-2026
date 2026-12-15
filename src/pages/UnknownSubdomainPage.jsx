@@ -1,18 +1,39 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AlertCircle, ArrowRight, Home } from 'lucide-react';
 import { getSubdomainUrl } from '../utils/subdomains';
 
 export function UnknownSubdomainPage() {
   const currentHost = typeof window !== 'undefined' ? window.location.hostname : 'wwi.org.in';
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = '404 — Subdomain Not Found | Work Wizards Innovations';
+
+    const ensureMeta = (name, content) => {
+      let el = document.querySelector(`meta[name="${name}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute('name', name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    ensureMeta('robots', 'noindex, nofollow, noarchive');
+    ensureMeta('googlebot', 'noindex, nofollow, noarchive');
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.remove();
+  }, []);
+
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-6 py-24 text-center">
+    <div className="min-h-[75vh] flex items-center justify-center px-6 pt-28 pb-20 text-center">
       <div className="max-w-md mx-auto p-8 rounded-3xl border border-border bg-card shadow-lg">
         <div className="w-14 h-14 rounded-2xl bg-destructive/10 text-destructive border border-destructive/20 grid place-items-center mx-auto mb-5">
           <AlertCircle className="w-7 h-7" />
         </div>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Hostname Not Found
+          404 • Hostname Not Found
         </span>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground mt-2">
           Unrecognized Subdomain

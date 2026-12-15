@@ -1,9 +1,12 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.wwi.org.in/sitemap.xml
+Sitemap: https://www.wwi.org.in/sitemap-index.xml
 Disallow: /admin
 Disallow: /admin/
 Disallow: /admin/dashboard
 Disallow: /admin/login
+Disallow: /dashboard
+Disallow: /dashboard/
 Disallow: /vks/
 Disallow: /vks/dashboard/
